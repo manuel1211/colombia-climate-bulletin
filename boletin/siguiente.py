@@ -34,11 +34,12 @@ def main(hoy=None):
     hoy = hoy or dt.date.today()
     publicados = json.loads((publicar.RAIZ / "data/index.json").read_text(encoding="utf-8"))["meses"]
     mes = siguiente_mes(publicados, hoy)
-    if mes is None:
-        salida(listo="false")
-        print("Nada pendiente: el último mes terminado ya está publicado.")
-        return
     ee = extraccion.conectar()
+    if mes is None:
+        ee.Number(1).getInfo()  # prueba la credencial aunque no haya nada que generar
+        salida(listo="false")
+        print("Nada pendiente: el último mes terminado ya está publicado. Earth Engine responde.")
+        return
     completos = {f: extraccion.meses_completos(ee, f, mes.year) for f in extraccion.FUENTES}
     mensajes = extraccion.faltantes(completos, mes.year, mes.month)
     salida(mes=mes, year=mes.year, month=mes.month, listo="false" if mensajes else "true")
