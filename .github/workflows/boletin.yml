@@ -50,11 +50,15 @@ jobs:
           MES: ${{ steps.siguiente.outputs.mes }}
         run: |
           n=$(gh pr list --head "boletin/$MES" --state open --json number --jq length)
-          echo "n=$n" >> "$GITHUB_OUTPUT"
-          if [ "$n" != "0" ]; then echo "El boletín de $MES ya espera aprobación." >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ "$n" = "0" ]; then
+            echo "generar=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "El boletín de $MES ya espera aprobación." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
+      # Se compara con 'true' y no con '0': para GitHub, la salida vacía de un paso omitido es igual a '0'.
       - name: Recuperar los datos ya descargados
-        if: steps.abierto.outputs.n == '0'
+        if: steps.abierto.outputs.generar == 'true'
         uses: actions/cache@v6
         with:
           path: cache
@@ -62,7 +66,7 @@ jobs:
           restore-keys: datos-
 
       - name: Generar el boletín
-        if: steps.abierto.outputs.n == '0'
+        if: steps.abierto.outputs.generar == 'true'
         env:
           EE_SERVICE_ACCOUNT_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
           YEAR: ${{ steps.siguiente.outputs.year }}
@@ -70,11 +74,11 @@ jobs:
         run: python -m boletin --year "$YEAR" --month "$MONTH"
 
       - name: Pruebas
-        if: steps.abierto.outputs.n == '0'
+        if: steps.abierto.outputs.generar == 'true'
         run: python -m pytest -q
 
       - name: Abrir el pull request
-        if: steps.abierto.outputs.n == '0'
+        if: steps.abierto.outputs.generar == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           MES: ${{ steps.siguiente.outputs.mes }}
