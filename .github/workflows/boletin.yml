@@ -1,0 +1,100 @@
+# Cada día comprueba si el siguiente mes ya tiene datos completos. Si los tiene, genera el boletín, corre las
+# pruebas y abre un pull request. No publica: el sitio cambia solo cuando alguien acepta (merge) ese pull request.
+name: Boletín mensual
+
+on:
+  schedule:
+    - cron: "17 13 * * *"  # 8:17 en Colombia
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: boletin
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Buscar el siguiente mes
+        id: siguiente
+        env:
+          EE_SERVICE_ACCOUNT_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
+        run: |
+          set -o pipefail
+          if [ -z "$EE_SERVICE_ACCOUNT_KEY" ]; then
+            echo "::error::Falta el secreto EE_SERVICE_ACCOUNT_KEY."
+            exit 1
+          fi
+          python -m boletin.siguiente | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Ver si ya espera aprobación
+        id: abierto
+        if: steps.siguiente.outputs.listo == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MES: ${{ steps.siguiente.outputs.mes }}
+        run: |
+          n=$(gh pr list --head "boletin/$MES" --state open --json number --jq length)
+          echo "n=$n" >> "$GITHUB_OUTPUT"
+          if [ "$n" != "0" ]; then echo "El boletín de $MES ya espera aprobación." >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Recuperar los datos ya descargados
+        if: steps.abierto.outputs.n == '0'
+        uses: actions/cache@v6
+        with:
+          path: cache
+          key: datos-${{ steps.siguiente.outputs.mes }}-${{ github.run_id }}
+          restore-keys: datos-
+
+      - name: Generar el boletín
+        if: steps.abierto.outputs.n == '0'
+        env:
+          EE_SERVICE_ACCOUNT_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
+          YEAR: ${{ steps.siguiente.outputs.year }}
+          MONTH: ${{ steps.siguiente.outputs.month }}
+        run: python -m boletin --year "$YEAR" --month "$MONTH"
+
+      - name: Pruebas
+        if: steps.abierto.outputs.n == '0'
+        run: python -m pytest -q
+
+      - name: Abrir el pull request
+        if: steps.abierto.outputs.n == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MES: ${{ steps.siguiente.outputs.mes }}
+        run: |
+          rama="boletin/$MES"
+          ym="${MES/-/}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$rama"
+          git add data img
+          git commit -q -m "Boletín $MES"
+          git push --force origin "$rama"
+          {
+            echo "Generado automáticamente; las pruebas pasaron. **Al aceptar (merge), se publica en el sitio.**"
+            echo
+            echo "![Panel del mes](https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$rama/img/panel_$ym.png)"
+            echo
+            for g in t p h; do cat "data/${g}_narrativa_$ym.md"; echo; done
+          } > "$RUNNER_TEMP/cuerpo.md"
+          if ! gh pr create --base main --head "$rama" --title "Boletín $MES" --body-file "$RUNNER_TEMP/cuerpo.md"; then
+            echo "::error::La rama $rama quedó lista, pero no se pudo abrir el pull request. Revise Settings > Actions > General > Allow GitHub Actions to create and approve pull requests."
+            exit 1
+          fi

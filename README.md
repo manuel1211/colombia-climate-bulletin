@@ -19,6 +19,15 @@ Falla con un mensaje claro si el mes no está completo en alguno de los datasets
 
 Para verlo en local: `python -m http.server 8000`. Pruebas: `python -m pytest`.
 
+### Automático
+
+`.github/workflows/boletin.yml` comprueba cada día si el siguiente mes está completo en todas las fuentes. Cuando lo está, genera el boletín, corre las pruebas y abre un pull request. El sitio cambia solo al aceptarlo. Si los datos tardan más de 45 días, la ejecución falla y GitHub avisa por correo.
+
+Necesita:
+
+- El secreto `EE_SERVICE_ACCOUNT_KEY`: la clave JSON de una cuenta de servicio con los roles *Earth Engine Resource Viewer* y *Service Usage Consumer* en el proyecto de Earth Engine.
+- *Settings > Actions > General > Allow GitHub Actions to create and approve pull requests*, activado.
+
 ## Datos y método
 
 | Variable | Fuente |

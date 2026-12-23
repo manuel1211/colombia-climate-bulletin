@@ -1,6 +1,7 @@
 """Arma los archivos del sitio (CSV, textos, mapas e índice) a partir de la caché."""
 
 import json
+import multiprocessing
 import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -221,6 +222,7 @@ def generar(raiz, cache, desde, hasta, procesos=None):
             escribir_csv(sub[columnas + extra + ["rolling_12"]], datos / f"{g}_allmonths_{year}.csv")
 
     with ProcessPoolExecutor(min(procesos or max(1, os.cpu_count() // 2), 8, len(periodos)),
+                             mp_context=multiprocessing.get_context("spawn"),
                              initializer=_preparar, initargs=(raiz, cache)) as grupo:
         pendientes = []
         for year, month in periodos:

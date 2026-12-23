@@ -33,7 +33,16 @@ def conectar():
     import ee
 
     warnings.filterwarnings("ignore", category=DeprecationWarning, module="ee")
-    ee.Initialize(project=PROYECTO, opt_url="https://earthengine-highvolume.googleapis.com")
+    # En GitHub Actions, la clave JSON de la cuenta de servicio llega en EE_SERVICE_ACCOUNT_KEY.
+    clave, credenciales = os.environ.get("EE_SERVICE_ACCOUNT_KEY", "").strip(), "persistent"
+    if clave:
+        try:
+            correo = json.loads(clave)["client_email"]
+        except (ValueError, KeyError, TypeError):
+            # `from None`: el error original podría mostrar parte de la clave.
+            raise SystemExit("EE_SERVICE_ACCOUNT_KEY no es la clave JSON completa de una cuenta de servicio.") from None
+        credenciales = ee.ServiceAccountCredentials(correo, key_data=clave)
+    ee.Initialize(credenciales, project=PROYECTO, opt_url="https://earthengine-highvolume.googleapis.com")
     return ee
 
 
@@ -110,6 +119,17 @@ def meses_completos(ee, fuente, year):
     return [m for m in range(1, 13) if n[m - 1] >= por_dia * calendar.monthrange(year, m)[1]]
 
 
+def faltantes(completos, year, month):
+    """Un mensaje por cada fuente que aún no tiene completo el mes. `completos`: {fuente: meses}."""
+    mensajes = []
+    for fuente, meses in completos.items():
+        if month not in meses:
+            ultimo = f"{year}-{max(meses):02d}" if meses else f"ninguno de {year}"
+            mensajes.append(f"{year}-{month:02d} no está completo en {FUENTES[fuente]['coleccion']} "
+                            f"(último mes completo: {ultimo}).")
+    return mensajes
+
+
 def descargar_mes(ee, fuente, year, month, rejilla):
     # Un mes por petición: un año de ERA5-Land excede la memoria de Earth Engine.
     imagen = _mensual(ee, fuente, year, month).toFloat().unmask(-9999)
@@ -143,13 +163,10 @@ def actualizar(carpeta, hasta, hilos=30):
     descargar_limites(ee, carpeta)
     year, month = hasta
     tareas = []
-    for fuente in FUENTES:
-        completos = meses_completos(ee, fuente, year)
-        if month not in completos:
-            ultimo = f"{year}-{max(completos):02d}" if completos else f"ninguno de {year}"
-            raise SystemExit(
-                f"{year}-{month:02d} no está completo en {FUENTES[fuente]['coleccion']} (último mes completo: {ultimo})."
-            )
+    por_fuente = {fuente: meses_completos(ee, fuente, year) for fuente in FUENTES}
+    if mensajes := faltantes(por_fuente, year, month):
+        raise SystemExit("\n".join(mensajes))
+    for fuente, completos in por_fuente.items():
         rejilla = malla(ee, fuente)
         for y in range(INICIO, year + 1):
             quiere = completos if y == year else list(range(1, 13))

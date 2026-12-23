@@ -1,3 +1,4 @@
+import datetime as dt
 from pathlib import Path
 
 import numpy as np
@@ -5,7 +6,7 @@ import pandas as pd
 import pytest
 from shapely.geometry import box
 
-from boletin import calculo, campos, narrativa, publicar
+from boletin import calculo, campos, extraccion, narrativa, publicar, siguiente
 
 DATOS = Path(__file__).parent / "datos"  # series v2 publicadas en mayo de 2026: valores de control
 
@@ -229,3 +230,46 @@ def test_datos_publicados_coherentes():
         for r in calculo.AMBITOS:
             assert res.loc[r, "Anom. media (%)"] == rk.loc[r, "Anomalía_%"] == mes.loc[r, "anomaly_pct"]
             assert res.loc[r, "Precip. media (mm)"] == rk.loc[r, "Valor"] == mes.loc[r, "value"]
+
+
+@pytest.mark.parametrize("ultimo, hoy, esperado", [
+    ((2026, 11), dt.date(2026, 12, 31), None),  # diciembre no ha terminado
+    ((2026, 11), dt.date(2027, 1, 1), "2026-12"),
+    ((2026, 12), dt.date(2027, 2, 10), "2027-01"),
+    ((2026, 9), dt.date(2027, 1, 5), "2026-10"),  # atrasado: uno a la vez, en orden
+])
+def test_siguiente_mes(ultimo, hoy, esperado):
+    publicados = [{"year": 2026, "month": 1}, {"year": ultimo[0], "month": ultimo[1]}]
+    mes = siguiente.siguiente_mes(publicados, hoy)
+    assert (mes and str(mes)) == esperado
+
+
+def test_mes_incompleto_dice_que_fuente_falta():
+    completos = {"era5": [1, 2], "chirps": [1], "era5islas": []}
+    assert extraccion.faltantes({"era5": [1, 2]}, 2027, 2) == []
+    mensajes = extraccion.faltantes(completos, 2027, 2)
+    assert len(mensajes) == 2
+    assert "CHIRPS" in mensajes[0] and "2027-01" in mensajes[0] and "ninguno de 2027" in mensajes[1]
+
+
+@pytest.mark.parametrize("hoy, falla", [(dt.date(2027, 1, 10), False), (dt.date(2027, 3, 1), True)])
+def test_siguiente_avisa_solo_si_se_pasa_el_plazo(monkeypatch, tmp_path, hoy, falla):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/index.json").write_text('{"meses": [{"year": 2026, "month": 11}]}', encoding="utf-8")
+    monkeypatch.setattr(publicar, "RAIZ", tmp_path)
+    monkeypatch.setattr(extraccion, "conectar", lambda: None)
+    monkeypatch.setattr(extraccion, "meses_completos", lambda ee, f, y: list(range(1, 12)))
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "salida"))
+    if falla:
+        with pytest.raises(SystemExit, match="siguen faltando datos"):
+            siguiente.main(hoy)
+    else:
+        siguiente.main(hoy)
+    assert "mes=2026-12" in (tmp_path / "salida").read_text() and "listo=false" in (tmp_path / "salida").read_text()
+
+
+def test_clave_mal_pegada_no_se_muestra(monkeypatch):
+    monkeypatch.setenv("EE_SERVICE_ACCOUNT_KEY", '{"private_key": "secreto-de-prueba"')
+    with pytest.raises(SystemExit) as e:
+        extraccion.conectar()
+    assert "secreto-de-prueba" not in str(e.value) and e.value.__suppress_context__
