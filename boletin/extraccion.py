@@ -18,11 +18,14 @@ BBOX = (-82.0, -4.6, -66.5, 13.7)  # oeste, sur, este, norte; incluye San André
 
 ERA5 = "ECMWF/ERA5_LAND/DAILY_AGGR"
 CHIRPS = "UCSB-CHC/CHIRPS/V3/DAILY_RNL"  # DAILY_SAT empieza en 1998
-GAUL = "FAO/GAUL_SIMPLIFIED_500m/2015/level1"
+ERA5_GLOBAL = "ECMWF/ERA5/HOURLY"  # ~28 km; a diferencia de ERA5-Land, también cubre el mar
 
 FUENTES = {
-    "era5": {"coleccion": ERA5, "variables": ["tmean", "tmax_mean", "tmin_mean", "rh", "sm"]},
-    "chirps": {"coleccion": CHIRPS, "variables": ["precip"]},
+    "era5": {"coleccion": ERA5, "variables": ["tmean", "tmax_mean", "tmin_mean", "rh", "sm"], "bbox": BBOX},
+    "chirps": {"coleccion": CHIRPS, "variables": ["precip"], "bbox": BBOX},
+    # San Andrés y Providencia, donde ERA5-Land no tiene datos.
+    "era5islas": {"coleccion": ERA5_GLOBAL, "variables": ["tmean", "tmax_mean", "tmin_mean", "rh"],
+                  "bbox": (-81.9, 12.3, -81.2, 13.5), "por_dia": 24},
 }
 
 
@@ -32,6 +35,13 @@ def conectar():
     warnings.filterwarnings("ignore", category=DeprecationWarning, module="ee")
     ee.Initialize(project=PROYECTO, opt_url="https://earthengine-highvolume.googleapis.com")
     return ee
+
+
+def _humedad_relativa(t, td):
+    """Magnus sobre agua, con medias diarias en °C: HR = 100 * e(Td) / es(T)."""
+    return t.expression(
+        "100 * exp(17.625 * td / (243.04 + td) - 17.625 * t / (243.04 + t))", {"t": t, "td": td}
+    ).min(100).rename("rh")
 
 
 def _mensual(ee, fuente, year, month):
@@ -44,28 +54,41 @@ def _mensual(ee, fuente, year, month):
     def diaria(img):
         t = img.select("temperature_2m").subtract(273.15)
         td = img.select("dewpoint_temperature_2m").subtract(273.15)
-        # Magnus sobre agua: HR = 100 * e(Td) / es(T), con medias diarias.
-        rh = img.expression(
-            "100 * exp(17.625 * td / (243.04 + td) - 17.625 * t / (243.04 + t))", {"t": t, "td": td}
-        ).min(100)
         return ee.Image.cat(
             t.rename("tmean"),
             img.select("temperature_2m_max").subtract(273.15).rename("tmax_mean"),
             img.select("temperature_2m_min").subtract(273.15).rename("tmin_mean"),
-            rh.rename("rh"),
+            _humedad_relativa(t, td),
             img.select("volumetric_soil_water_layer_1").multiply(100).rename("sm"),
         )
 
+    def de_horas(d):
+        dia = inicio.advance(d, "day")
+        horas = dias.filterDate(dia, dia.advance(1, "day"))
+        t = horas.select("temperature_2m")
+        media = t.mean().subtract(273.15)
+        td = horas.select("dewpoint_temperature_2m").mean().subtract(273.15)
+        return ee.Image.cat(
+            media.rename("tmean"),
+            t.max().subtract(273.15).rename("tmax_mean"),
+            t.min().subtract(273.15).rename("tmin_mean"),
+            _humedad_relativa(media, td),
+        )
+
+    if fuente == "era5islas":
+        n = calendar.monthrange(year, month)[1]
+        return ee.ImageCollection(ee.List.sequence(0, n - 1).map(de_horas)).mean()
     return dias.map(diaria).mean()
 
 
 def malla(ee, fuente):
-    """Malla nativa recortada a BBOX, en el formato de computePixels."""
+    """Malla nativa recortada a la caja de la fuente, en el formato de computePixels."""
+    caja = FUENTES[fuente]["bbox"]
     a, _, x0, _, e, y0 = (
         ee.ImageCollection(FUENTES[fuente]["coleccion"]).first().select(0).projection().getInfo()["transform"]
     )
-    c0, c1 = int(np.floor((BBOX[0] - x0) / a)), int(np.ceil((BBOX[2] - x0) / a))
-    f0, f1 = int(np.floor((BBOX[3] - y0) / e)), int(np.ceil((BBOX[1] - y0) / e))
+    c0, c1 = int(np.floor((caja[0] - x0) / a)), int(np.ceil((caja[2] - x0) / a))
+    f0, f1 = int(np.floor((caja[3] - y0) / e)), int(np.ceil((caja[1] - y0) / e))
     return {
         "dimensions": {"width": c1 - c0, "height": f1 - f0},
         "affineTransform": {"scaleX": a, "shearX": 0, "translateX": x0 + c0 * a,
@@ -75,15 +98,16 @@ def malla(ee, fuente):
 
 
 def meses_completos(ee, fuente, year):
-    """Meses de `year` que tienen un dato por cada día."""
-    dias = (
-        ee.ImageCollection(FUENTES[fuente]["coleccion"])
-        .filterDate(f"{year}-01-01", f"{year + 1}-01-01")
-        .aggregate_array("system:time_start")
-        .map(lambda t: ee.Date(t).get("month"))
-        .getInfo()
-    )
-    return [m for m in range(1, 13) if dias.count(m) >= calendar.monthrange(year, m)[1]]
+    """Meses de `year` que tienen todos sus días (o todas sus horas)."""
+    coleccion = ee.ImageCollection(FUENTES[fuente]["coleccion"])
+    por_dia = FUENTES[fuente].get("por_dia", 1)
+
+    def cuantas(m):
+        inicio = ee.Date.fromYMD(year, m, 1)
+        return coleccion.filterDate(inicio, inicio.advance(1, "month")).size()
+
+    n = ee.List([cuantas(m) for m in range(1, 13)]).getInfo()
+    return [m for m in range(1, 13) if n[m - 1] >= por_dia * calendar.monthrange(year, m)[1]]
 
 
 def descargar_mes(ee, fuente, year, month, rejilla):
@@ -105,16 +129,11 @@ def guardar_anio(fuente, year, meses, rejilla, crudos, carpeta):
 
 def descargar_limites(ee, carpeta):
     caja = ee.Geometry.Rectangle([BBOX[0] - 2, BBOX[1] - 2, BBOX[2] + 2, BBOX[3] + 2], "EPSG:4326", False)
-    consultas = {
-        "departamentos": ee.FeatureCollection(GAUL).filter(ee.Filter.eq("ADM0_NAME", "Colombia"))
-        .select(["ADM1_NAME"]),
-        "paises": ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017").filterBounds(caja)
-        .map(lambda f: f.intersection(caja, 100)).select(["country_co"]),
-    }
-    for nombre, fc in consultas.items():
-        destino = carpeta / f"{nombre}.geojson"
-        if not destino.exists():
-            destino.write_text(json.dumps(fc.getInfo()), encoding="utf-8")
+    destino = carpeta / "paises.geojson"
+    if not destino.exists():
+        paises = (ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017").filterBounds(caja)
+                  .map(lambda f: f.intersection(caja, 100)).select(["country_co"]))
+        destino.write_text(json.dumps(paises.getInfo()), encoding="utf-8")
 
 
 def actualizar(carpeta, hasta, hilos=30):

@@ -1,0 +1,198 @@
+Variable,Código,Departamento,Valor,Clim.,Anomalía,Anomalía_%,Rank,Percentil,Récord,Frase
+T media,05,Antioquia,20.9627,21.3607,-0.398,,26/43,p42,23.4°C (2024),18.º más frío de 43
+T media,08,Atlántico,26.8301,26.9432,-0.1131,,26/43,p42,28.7°C (2024),18.º más frío de 43
+T media,11,"Bogotá, D. C.",10.5386,10.9101,-0.3715,,29/43,p35,12.3°C (1998),15.º más frío de 43
+T media,13,Bolívar,25.3354,26.0589,-0.7235,,34/43,p23,28.1°C (2024),10.º más frío de 43
+T media,15,Boyacá,14.6211,14.9106,-0.2895,,27/43,p40,16.3°C (2016),17.º más frío de 43
+T media,17,Caldas,17.6634,17.9997,-0.3363,,26/43,p42,19.9°C (1998),18.º más frío de 43
+T media,18,Caquetá,24.6897,25.0443,-0.3546,,27/43,p40,27.3°C (2016),17.º más frío de 43
+T media,19,Cauca,17.8382,17.8235,0.0147,,16/43,p65,19.3°C (1998),16.º más cálido de 43
+T media,20,Cesar,24.2072,24.8712,-0.664,,33/43,p26,26.9°C (1998),11.º más frío de 43
+T media,23,Córdoba,25.347,25.9242,-0.5771,,31/43,p30,28.5°C (2024),13.º más frío de 43
+T media,25,Cundinamarca,16.9426,17.4242,-0.4816,,31/43,p30,18.9°C (2016),13.º más frío de 43
+T media,27,Chocó,23.6554,23.9258,-0.2704,,25/43,p44,26.1°C (1998),19.º más frío de 43
+T media,41,Huila,18.2367,18.6216,-0.3849,,28/43,p37,20.7°C (2016),16.º más frío de 43
+T media,44,La Guajira,25.0968,24.5051,0.5917,,8/43,p84,26.2°C (2024),8.º más cálido de 43
+T media,47,Magdalena,24.7133,25.4542,-0.7409,,33/43,p26,27.5°C (2024),11.º más frío de 43
+T media,50,Meta,24.4554,25.6225,-1.1671,,38/43,p14,27.5°C (2016),6.º más frío de 43
+T media,52,Nariño,19.5958,19.5684,0.0274,,18/43,p60,21.1°C (1998),18.º más cálido de 43
+T media,54,Norte de Santander,19.6815,19.6007,0.0808,,17/43,p63,21.6°C (1998),17.º más cálido de 43
+T media,63,Quindío,15.2438,15.3439,-0.1001,,22/43,p51,16.9°C (1998),valor mediano de 43
+T media,66,Risaralda,17.0286,17.0755,-0.0469,,19/43,p58,18.7°C (1998),19.º más cálido de 43
+T media,68,Santander,20.1945,20.4985,-0.3039,,24/43,p47,22.3°C (2024),20.º más frío de 43
+T media,70,Sucre,26.3694,27.1304,-0.7609,,35/43,p21,29.2°C (2024),9.º más frío de 43
+T media,73,Tolima,18.5257,19.1756,-0.6499,,30/43,p33,21.4°C (1998),14.º más frío de 43
+T media,76,Valle del Cauca,19.1191,19.0684,0.0506,,17/43,p63,20.7°C (1998),17.º más cálido de 43
+T media,81,Arauca,25.5274,25.4635,0.0639,,16/43,p65,27.3°C (2024),16.º más cálido de 43
+T media,85,Casanare,26.0359,26.8354,-0.7995,,37/43,p16,28.6°C (2024),7.º más frío de 43
+T media,86,Putumayo,23.8966,24.1111,-0.2145,,28/43,p37,26.0°C (2016),16.º más frío de 43
+T media,91,Amazonas,25.3038,25.431,-0.1271,,22/43,p51,27.2°C (2016),valor mediano de 43
+T media,94,Guainía,25.6768,25.7103,-0.0336,,20/43,p56,28.3°C (2016),20.º más cálido de 43
+T media,95,Guaviare,25.1038,25.7018,-0.598,,31/43,p30,28.1°C (2016),13.º más frío de 43
+T media,97,Vaupés,25.195,25.2926,-0.0977,,23/43,p49,27.4°C (2016),21.º más frío de 43
+T media,99,Vichada,26.7352,27.1872,-0.4521,,27/43,p40,29.0°C (2016),17.º más frío de 43
+T media,88,"San Andrés, Providencia y Santa Catalina",26.3232,26.0065,0.3167,,9/43,p81,27.3°C (2024),9.º más cálido de 43
+Tmax,05,Antioquia,24.6395,25.6145,-0.975,,33/43,p26,28.4°C (2024),11.º más frío de 43
+Tmax,08,Atlántico,29.9061,30.9345,-1.0285,,39/43,p12,33.3°C (2024),5.º más frío de 43
+Tmax,11,"Bogotá, D. C.",14.2173,15.5096,-1.2923,,40/43,p9,17.6°C (2010),4.º más frío de 43
+Tmax,13,Bolívar,28.7137,30.2721,-1.5584,,39/43,p12,33.3°C (2024),5.º más frío de 43
+Tmax,15,Boyacá,18.5047,19.6304,-1.1256,,40/43,p9,21.8°C (2024),4.º más frío de 43
+Tmax,17,Caldas,21.8338,23.022,-1.1882,,38/43,p14,25.8°C (1998),6.º más frío de 43
+Tmax,18,Caquetá,28.7286,29.5182,-0.7896,,32/43,p28,32.4°C (2016),12.º más frío de 43
+Tmax,19,Cauca,20.95,21.318,-0.368,,25/43,p44,23.2°C (1998),19.º más frío de 43
+Tmax,20,Cesar,28.2402,30.1033,-1.8631,,41/43,p7,32.5°C (2024),3.º más frío de 43
+Tmax,23,Córdoba,28.7787,30.0095,-1.2308,,38/43,p14,33.4°C (2024),6.º más frío de 43
+Tmax,25,Cundinamarca,20.3407,21.8205,-1.4798,,41/43,p7,23.8°C (1998),3.º más frío de 43
+Tmax,27,Chocó,26.6741,27.2617,-0.5875,,30/43,p33,29.9°C (1998),14.º más frío de 43
+Tmax,41,Huila,21.8227,22.9799,-1.1572,,38/43,p14,25.5°C (2016),6.º más frío de 43
+Tmax,44,La Guajira,28.734,28.5405,0.1935,,20/43,p56,30.6°C (2024),20.º más cálido de 43
+Tmax,47,Magdalena,28.2802,30.1179,-1.8377,,41/43,p7,32.9°C (2024),3.º más frío de 43
+Tmax,50,Meta,28.5201,30.3261,-1.806,,39/43,p12,32.8°C (2016),5.º más frío de 43
+Tmax,52,Nariño,22.5105,22.7064,-0.1959,,25/43,p44,24.5°C (1998),19.º más frío de 43
+Tmax,54,Norte de Santander,23.5568,24.3484,-0.7917,,28/43,p37,27.1°C (2024),16.º más frío de 43
+Tmax,63,Quindío,19.4562,20.0295,-0.5733,,26/43,p42,22.3°C (1998),18.º más frío de 43
+Tmax,66,Risaralda,20.5814,21.2096,-0.6283,,29/43,p35,23.5°C (1998),15.º más frío de 43
+Tmax,68,Santander,23.9154,24.9521,-1.0367,,35/43,p21,27.9°C (2024),9.º más frío de 43
+Tmax,70,Sucre,29.6933,31.2032,-1.5099,,39/43,p12,34.1°C (2024),5.º más frío de 43
+Tmax,73,Tolima,21.7691,23.3283,-1.5592,,40/43,p9,26.1°C (1998),4.º más frío de 43
+Tmax,76,Valle del Cauca,21.9059,22.2889,-0.383,,25/43,p44,24.4°C (1998),19.º más frío de 43
+Tmax,81,Arauca,29.4893,29.9407,-0.4514,,25/43,p44,32.5°C (2024),19.º más frío de 43
+Tmax,85,Casanare,30.0694,31.3356,-1.2662,,39/43,p12,33.9°C (2024),5.º más frío de 43
+Tmax,86,Putumayo,27.6884,28.2485,-0.5601,,28/43,p37,30.7°C (2016),16.º más frío de 43
+Tmax,91,Amazonas,29.2449,29.5692,-0.3243,,24/43,p47,31.7°C (2016),20.º más frío de 43
+Tmax,94,Guainía,29.7833,30.0462,-0.2629,,24/43,p47,33.5°C (2016),20.º más frío de 43
+Tmax,95,Guaviare,29.3065,30.2543,-0.9479,,32/43,p28,33.5°C (2016),12.º más frío de 43
+Tmax,97,Vaupés,29.1812,29.5669,-0.3858,,24/43,p47,32.3°C (2016),20.º más frío de 43
+Tmax,99,Vichada,30.7609,31.7678,-1.007,,34/43,p23,34.2°C (2016),10.º más frío de 43
+Tmax,88,"San Andrés, Providencia y Santa Catalina",26.981,26.6013,0.3797,,7/43,p86,27.8°C (2024),7.º más cálido de 43
+Tmin,05,Antioquia,18.5703,18.2521,0.3182,,10/43,p79,19.6°C (1998),10.º más cálido de 43
+Tmin,08,Atlántico,24.8959,24.3678,0.5281,,7/43,p86,25.7°C (2024),7.º más cálido de 43
+Tmin,11,"Bogotá, D. C.",8.3525,7.7726,0.5799,,3/43,p95,8.8°C (2016),3.º más cálido de 43
+Tmin,13,Bolívar,23.0661,22.9107,0.1554,,12/43,p74,24.3°C (1998),12.º más cálido de 43
+Tmin,15,Boyacá,11.8243,11.0356,0.7887,,3/43,p95,12.2°C (1998),3.º más cálido de 43
+Tmin,17,Caldas,14.582,14.0222,0.5598,,4/43,p93,15.1°C (2016),4.º más cálido de 43
+Tmin,18,Caquetá,22.0622,21.7645,0.2977,,11/43,p77,23.1°C (2016),11.º más cálido de 43
+Tmin,19,Cauca,15.8366,15.3267,0.5099,,6/43,p88,16.3°C (2016),6.º más cálido de 43
+Tmin,20,Cesar,21.0219,20.5327,0.4892,,9/43,p81,22.1°C (1998),9.º más cálido de 43
+Tmin,23,Córdoba,23.0407,22.8475,0.1932,,14/43,p70,24.5°C (2024),14.º más cálido de 43
+Tmin,25,Cundinamarca,14.534,13.9038,0.6302,,3/43,p95,15.0°C (1998),3.º más cálido de 43
+Tmin,27,Chocó,21.9128,21.8604,0.0524,,16/43,p65,23.5°C (1998),16.º más cálido de 43
+Tmin,41,Huila,15.6923,15.0801,0.6122,,3/43,p95,16.6°C (2016),3.º más cálido de 43
+Tmin,44,La Guajira,22.7156,21.7339,0.9817,,2/43,p98,23.3°C (2024),2.º más cálido de 43
+Tmin,47,Magdalena,21.9671,21.5733,0.3939,,11/43,p77,23.0°C (2024),11.º más cálido de 43
+Tmin,50,Meta,21.5734,21.571,0.0024,,21/43,p53,22.7°C (2016),21.º más cálido de 43
+Tmin,52,Nariño,17.924,17.6372,0.2868,,9/43,p81,18.8°C (1998),9.º más cálido de 43
+Tmin,54,Norte de Santander,16.9482,16.0272,0.921,,3/43,p95,17.3°C (1998),3.º más cálido de 43
+Tmin,63,Quindío,12.6657,11.9831,0.6826,,2/43,p98,12.8°C (1998),2.º más cálido de 43
+Tmin,66,Risaralda,14.8006,14.2789,0.5217,,5/43,p91,15.2°C (1998),5.º más cálido de 43
+Tmin,68,Santander,17.4275,16.8237,0.6038,,7/43,p86,18.4°C (2016),7.º más cálido de 43
+Tmin,70,Sucre,24.0198,23.8738,0.146,,14/43,p70,25.3°C (1998),14.º más cálido de 43
+Tmin,73,Tolima,15.9618,15.6928,0.269,,11/43,p77,17.2°C (1998),11.º más cálido de 43
+Tmin,76,Valle del Cauca,17.2355,16.6609,0.5746,,3/43,p95,17.7°C (1998),3.º más cálido de 43
+Tmin,81,Arauca,22.4886,21.6725,0.8161,,3/43,p95,22.7°C (2024),3.º más cálido de 43
+Tmin,85,Casanare,22.9214,22.7879,0.1335,,12/43,p74,23.8°C (2007),12.º más cálido de 43
+Tmin,86,Putumayo,21.4415,21.0652,0.3763,,6/43,p88,22.3°C (2016),6.º más cálido de 43
+Tmin,91,Amazonas,22.9819,22.8793,0.1026,,16/43,p65,24.2°C (2016),16.º más cálido de 43
+Tmin,94,Guainía,23.1766,22.7321,0.4445,,6/43,p88,24.1°C (2016),6.º más cálido de 43
+Tmin,95,Guaviare,22.4034,22.2978,0.1056,,19/43,p58,23.6°C (2016),19.º más cálido de 43
+Tmin,97,Vaupés,22.7353,22.4872,0.2482,,9/43,p81,23.8°C (2016),9.º más cálido de 43
+Tmin,99,Vichada,23.7682,23.4269,0.3413,,10/43,p79,24.6°C (2024),10.º más cálido de 43
+Tmin,88,"San Andrés, Providencia y Santa Catalina",25.578,25.3473,0.2308,,11/43,p77,26.7°C (2024),11.º más cálido de 43
+Precipitación,05,Antioquia,324.6733,104.3521,220.3212,211.1324,1/43,p100,325 mm (2026),el más lluvioso de 43
+Precipitación,08,Atlántico,40.5017,4.3204,36.1813,837.4487,1/43,p100,41 mm (2026),el más lluvioso de 43
+Precipitación,11,"Bogotá, D. C.",73.5177,39.5753,33.9424,85.7665,4/43,p93,114 mm (2023),4.º más lluvioso de 43
+Precipitación,13,Bolívar,156.0848,30.0587,126.0261,419.2668,1/43,p100,156 mm (2026),el más lluvioso de 43
+Precipitación,15,Boyacá,124.0857,51.0251,73.0606,143.1856,1/43,p100,124 mm (2026),el más lluvioso de 43
+Precipitación,17,Caldas,327.8836,160.3044,167.5792,104.5382,1/43,p100,328 mm (2026),el más lluvioso de 43
+Precipitación,18,Caquetá,294.7744,114.8697,179.9046,156.6162,1/43,p100,295 mm (2026),el más lluvioso de 43
+Precipitación,19,Cauca,516.7303,301.2691,215.4612,71.5179,1/43,p100,517 mm (2026),el más lluvioso de 43
+Precipitación,20,Cesar,121.3138,18.2557,103.0581,564.5249,1/43,p100,121 mm (2026),el más lluvioso de 43
+Precipitación,23,Córdoba,203.2479,32.1137,171.1343,532.902,1/43,p100,203 mm (2026),el más lluvioso de 43
+Precipitación,25,Cundinamarca,140.0801,65.2778,74.8023,114.5907,2/43,p98,163 mm (2023),2.º más lluvioso de 43
+Precipitación,27,Chocó,568.6508,354.6949,213.9559,60.3211,1/43,p100,569 mm (2026),el más lluvioso de 43
+Precipitación,41,Huila,220.4763,111.0554,109.4209,98.5282,1/43,p100,220 mm (2026),el más lluvioso de 43
+Precipitación,44,La Guajira,31.2387,6.9453,24.2934,349.7819,1/43,p100,31 mm (2026),el más lluvioso de 43
+Precipitación,47,Magdalena,79.7757,17.5257,62.25,355.1932,1/43,p100,80 mm (2026),el más lluvioso de 43
+Precipitación,50,Meta,187.3974,42.3824,145.015,342.1582,1/43,p100,187 mm (2026),el más lluvioso de 43
+Precipitación,52,Nariño,413.089,324.6186,88.4704,27.2537,9/43,p81,484 mm (2021),9.º más lluvioso de 43
+Precipitación,54,Norte de Santander,171.6997,69.7354,101.9643,146.2159,1/43,p100,172 mm (2026),el más lluvioso de 43
+Precipitación,63,Quindío,314.3628,154.672,159.6908,103.2449,1/43,p100,314 mm (2026),el más lluvioso de 43
+Precipitación,66,Risaralda,305.9727,157.0141,148.9586,94.8696,1/43,p100,306 mm (2026),el más lluvioso de 43
+Precipitación,68,Santander,235.2774,78.37,156.9074,200.2135,1/43,p100,235 mm (2026),el más lluvioso de 43
+Precipitación,70,Sucre,105.8139,15.7657,90.0483,571.1664,2/43,p98,109 mm (2018),2.º más lluvioso de 43
+Precipitación,73,Tolima,231.3339,115.2358,116.098,100.7482,2/43,p98,236 mm (2023),2.º más lluvioso de 43
+Precipitación,76,Valle del Cauca,387.3485,216.6051,170.7434,78.827,1/43,p100,387 mm (2026),el más lluvioso de 43
+Precipitación,81,Arauca,45.64,19.4942,26.1458,134.1209,7/43,p86,83 mm (2018),7.º más lluvioso de 43
+Precipitación,85,Casanare,70.5847,16.4159,54.1687,329.9767,3/43,p95,91 mm (2025),3.º más lluvioso de 43
+Precipitación,86,Putumayo,324.4113,182.645,141.7663,77.6185,3/43,p95,338 mm (2015),3.º más lluvioso de 43
+Precipitación,91,Amazonas,414.9797,260.5331,154.4466,59.281,2/43,p98,419 mm (2009),2.º más lluvioso de 43
+Precipitación,94,Guainía,302.2268,142.5016,159.7252,112.0867,2/43,p98,380 mm (2006),2.º más lluvioso de 43
+Precipitación,95,Guaviare,271.2722,86.2398,185.0324,214.5558,1/43,p100,271 mm (2026),el más lluvioso de 43
+Precipitación,97,Vaupés,355.6646,212.7285,142.9361,67.1918,1/43,p100,356 mm (2026),el más lluvioso de 43
+Precipitación,99,Vichada,141.8676,43.1246,98.743,228.9714,1/43,p100,142 mm (2026),el más lluvioso de 43
+Precipitación,88,"San Andrés, Providencia y Santa Catalina",105.7987,87.2437,18.555,21.268,14/43,p70,322 mm (2025),14.º más lluvioso de 43
+Humedad relativa,05,Antioquia,89.7245,83.6713,6.0532,,1/43,p100,89.7% (2026),el más húmedo de 43
+Humedad relativa,08,Atlántico,81.8554,74.5467,7.3087,,1/43,p100,81.9% (2026),el más húmedo de 43
+Humedad relativa,11,"Bogotá, D. C.",87.3459,78.7191,8.6267,,1/43,p100,87.3% (2026),el más húmedo de 43
+Humedad relativa,13,Bolívar,86.7687,78.0574,8.7113,,1/43,p100,86.8% (2026),el más húmedo de 43
+Humedad relativa,15,Boyacá,87.555,78.1191,9.4359,,1/43,p100,87.6% (2026),el más húmedo de 43
+Humedad relativa,17,Caldas,87.9572,79.9621,7.9951,,1/43,p100,88.0% (2026),el más húmedo de 43
+Humedad relativa,18,Caquetá,86.3906,78.9947,7.3959,,3/43,p95,86.8% (2018),3.º más húmedo de 43
+Humedad relativa,19,Cauca,90.479,87.2687,3.2102,,2/43,p98,91.8% (1997),2.º más húmedo de 43
+Humedad relativa,20,Cesar,79.8707,67.8728,11.998,,1/43,p100,79.9% (2026),el más húmedo de 43
+Humedad relativa,23,Córdoba,87.3431,80.6694,6.6738,,1/43,p100,87.3% (2026),el más húmedo de 43
+Humedad relativa,25,Cundinamarca,86.1621,75.8042,10.3579,,1/43,p100,86.2% (2026),el más húmedo de 43
+Humedad relativa,27,Chocó,91.5725,88.5345,3.038,,1/43,p100,91.6% (2026),el más húmedo de 43
+Humedad relativa,41,Huila,85.3136,75.754,9.5597,,1/43,p100,85.3% (2026),el más húmedo de 43
+Humedad relativa,44,La Guajira,76.6226,74.7621,1.8605,,11/43,p77,82.3% (2005),11.º más húmedo de 43
+Humedad relativa,47,Magdalena,82.0658,70.5569,11.509,,1/43,p100,82.1% (2026),el más húmedo de 43
+Humedad relativa,50,Meta,81.7629,65.6441,16.1189,,1/43,p100,81.8% (2026),el más húmedo de 43
+Humedad relativa,52,Nariño,91.0431,89.0494,1.9937,,2/43,p98,93.0% (1997),2.º más húmedo de 43
+Humedad relativa,54,Norte de Santander,83.8562,76.3815,7.4746,,1/43,p100,83.9% (2026),el más húmedo de 43
+Humedad relativa,63,Quindío,92.7196,87.7511,4.9685,,2/43,p98,93.0% (1997),2.º más húmedo de 43
+Humedad relativa,66,Risaralda,93.0241,89.6346,3.3896,,1/43,p100,93.0% (2026),el más húmedo de 43
+Humedad relativa,68,Santander,87.7713,80.3646,7.4067,,1/43,p100,87.8% (2026),el más húmedo de 43
+Humedad relativa,70,Sucre,85.6429,77.094,8.5489,,1/43,p100,85.6% (2026),el más húmedo de 43
+Humedad relativa,73,Tolima,82.7325,71.2813,11.4511,,1/43,p100,82.7% (2026),el más húmedo de 43
+Humedad relativa,76,Valle del Cauca,90.8837,88.9256,1.9581,,2/43,p98,91.8% (1997),2.º más húmedo de 43
+Humedad relativa,81,Arauca,69.9955,63.4217,6.5739,,8/43,p84,73.4% (1989),8.º más húmedo de 43
+Humedad relativa,85,Casanare,72.4516,59.5131,12.9385,,1/43,p100,72.5% (2026),el más húmedo de 43
+Humedad relativa,86,Putumayo,88.7154,83.7479,4.9675,,6/43,p88,89.5% (2009),6.º más húmedo de 43
+Humedad relativa,91,Amazonas,90.681,88.1998,2.4811,,8/43,p84,93.6% (2015),8.º más húmedo de 43
+Humedad relativa,94,Guainía,88.8994,84.6385,4.2609,,11/43,p77,91.8% (2006),11.º más húmedo de 43
+Humedad relativa,95,Guaviare,87.7158,77.6132,10.1026,,1/43,p100,87.7% (2026),el más húmedo de 43
+Humedad relativa,97,Vaupés,89.7554,86.159,3.5964,,9/43,p81,91.7% (2009),9.º más húmedo de 43
+Humedad relativa,99,Vichada,79.9021,67.9538,11.9483,,1/43,p100,79.9% (2026),el más húmedo de 43
+Humedad relativa,88,"San Andrés, Providencia y Santa Catalina",81.793,81.5679,0.2251,,17/43,p63,84.6% (2006),17.º más húmedo de 43
+Humedad del suelo,05,Antioquia,45.1648,41.835,3.3298,,2/43,p98,45.3% (1989),2.º más húmedo de 43
+Humedad del suelo,08,Atlántico,32.7834,26.0144,6.769,,3/43,p95,34.0% (1993),3.º más húmedo de 43
+Humedad del suelo,11,"Bogotá, D. C.",44.7647,40.9573,3.8075,,4/43,p93,46.0% (1984),4.º más húmedo de 43
+Humedad del suelo,13,Bolívar,43.899,37.7951,6.1039,,1/43,p100,43.9% (2026),el más húmedo de 43
+Humedad del suelo,15,Boyacá,44.7481,39.5204,5.2277,,1/43,p100,44.7% (2026),el más húmedo de 43
+Humedad del suelo,17,Caldas,42.3246,39.5565,2.7681,,7/43,p86,43.2% (1984),7.º más húmedo de 43
+Humedad del suelo,18,Caquetá,42.247,38.7728,3.4742,,5/43,p91,42.9% (2018),5.º más húmedo de 43
+Humedad del suelo,19,Cauca,44.6832,43.5879,1.0953,,5/43,p91,45.0% (1997),5.º más húmedo de 43
+Humedad del suelo,20,Cesar,41.0659,33.556,7.5099,,1/43,p100,41.1% (2026),el más húmedo de 43
+Humedad del suelo,23,Córdoba,45.9392,39.0645,6.8747,,1/43,p100,45.9% (2026),el más húmedo de 43
+Humedad del suelo,25,Cundinamarca,43.6659,38.4049,5.2609,,1/43,p100,43.7% (2026),el más húmedo de 43
+Humedad del suelo,27,Chocó,47.3925,46.0181,1.3744,,2/43,p98,47.4% (1989),2.º más húmedo de 43
+Humedad del suelo,41,Huila,41.6186,37.0049,4.6137,,4/43,p93,42.2% (1999),4.º más húmedo de 43
+Humedad del suelo,44,La Guajira,21.494,18.9742,2.5198,,8/43,p84,27.0% (2000),8.º más húmedo de 43
+Humedad del suelo,47,Magdalena,39.5146,32.0907,7.4239,,1/43,p100,39.5% (2026),el más húmedo de 43
+Humedad del suelo,50,Meta,42.5215,32.4365,10.085,,1/43,p100,42.5% (2026),el más húmedo de 43
+Humedad del suelo,52,Nariño,44.1361,43.537,0.5991,,4/43,p93,44.6% (1997),4.º más húmedo de 43
+Humedad del suelo,54,Norte de Santander,39.9179,35.9574,3.9605,,7/43,p86,42.5% (2000),7.º más húmedo de 43
+Humedad del suelo,63,Quindío,42.2076,40.8611,1.3465,,7/43,p86,42.4% (1997),7.º más húmedo de 43
+Humedad del suelo,66,Risaralda,42.5897,41.696,0.8937,,3/43,p95,42.6% (1989),3.º más húmedo de 43
+Humedad del suelo,68,Santander,46.1209,42.127,3.9939,,2/43,p98,46.1% (1989),2.º más húmedo de 43
+Humedad del suelo,70,Sucre,43.1313,34.8488,8.2825,,1/43,p100,43.1% (2026),el más húmedo de 43
+Humedad del suelo,73,Tolima,40.8986,35.4933,5.4053,,4/43,p93,41.5% (1989),4.º más húmedo de 43
+Humedad del suelo,76,Valle del Cauca,44.5886,44.0676,0.521,,6/43,p88,44.7% (1997),6.º más húmedo de 43
+Humedad del suelo,81,Arauca,24.3261,25.227,-0.9009,,22/43,p51,34.9% (1984),valor mediano de 43
+Humedad del suelo,85,Casanare,29.2104,23.4563,5.7541,,3/43,p95,32.1% (1984),3.º más húmedo de 43
+Humedad del suelo,86,Putumayo,42.2634,39.7034,2.5601,,6/43,p88,42.7% (1989),6.º más húmedo de 43
+Humedad del suelo,91,Amazonas,43.6545,42.2523,1.4022,,6/43,p88,44.0% (2015),6.º más húmedo de 43
+Humedad del suelo,94,Guainía,46.1741,43.293,2.881,,6/43,p88,46.7% (2009),6.º más húmedo de 43
+Humedad del suelo,95,Guaviare,44.6837,39.2657,5.418,,3/43,p95,44.7% (1989),3.º más húmedo de 43
+Humedad del suelo,97,Vaupés,41.8502,39.4747,2.3755,,8/43,p84,42.5% (2015),8.º más húmedo de 43
+Humedad del suelo,99,Vichada,36.912,31.2892,5.6228,,7/43,p86,40.4% (1989),7.º más húmedo de 43

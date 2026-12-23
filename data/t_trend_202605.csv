@@ -257,6 +257,49 @@ tmax_mean,2023,Pacifica,29.017,27.7545,1.2625
 tmax_mean,2024,Pacifica,28.5035,27.7545,0.749
 tmax_mean,2025,Pacifica,28.1511,27.7545,0.3965
 tmax_mean,2026,Pacifica,28.7814,27.7545,1.0269
+tmax_mean,1984,San Andres,27.3413,27.6502,-0.3088
+tmax_mean,1985,San Andres,27.0808,27.6502,-0.5693
+tmax_mean,1986,San Andres,27.0496,27.6502,-0.6005
+tmax_mean,1987,San Andres,27.4258,27.6502,-0.2243
+tmax_mean,1988,San Andres,27.5854,27.6502,-0.0647
+tmax_mean,1989,San Andres,26.918,27.6502,-0.7322
+tmax_mean,1990,San Andres,27.5185,27.6502,-0.1317
+tmax_mean,1991,San Andres,27.3005,27.6502,-0.3497
+tmax_mean,1992,San Andres,27.2596,27.6502,-0.3905
+tmax_mean,1993,San Andres,27.5898,27.6502,-0.0604
+tmax_mean,1994,San Andres,27.5626,27.6502,-0.0876
+tmax_mean,1995,San Andres,27.7321,27.6502,0.082
+tmax_mean,1996,San Andres,27.417,27.6502,-0.2332
+tmax_mean,1997,San Andres,27.3856,27.6502,-0.2646
+tmax_mean,1998,San Andres,28.0988,27.6502,0.4486
+tmax_mean,1999,San Andres,27.3729,27.6502,-0.2773
+tmax_mean,2000,San Andres,27.2916,27.6502,-0.3586
+tmax_mean,2001,San Andres,27.25,27.6502,-0.4002
+tmax_mean,2002,San Andres,27.6884,27.6502,0.0382
+tmax_mean,2003,San Andres,27.7632,27.6502,0.113
+tmax_mean,2004,San Andres,27.418,27.6502,-0.2322
+tmax_mean,2005,San Andres,28.1992,27.6502,0.5491
+tmax_mean,2006,San Andres,27.6952,27.6502,0.045
+tmax_mean,2007,San Andres,27.7221,27.6502,0.0719
+tmax_mean,2008,San Andres,27.3773,27.6502,-0.2729
+tmax_mean,2009,San Andres,27.4507,27.6502,-0.1995
+tmax_mean,2010,San Andres,28.2667,27.6502,0.6165
+tmax_mean,2011,San Andres,27.5859,27.6502,-0.0643
+tmax_mean,2012,San Andres,27.8008,27.6502,0.1506
+tmax_mean,2013,San Andres,27.6179,27.6502,-0.0323
+tmax_mean,2014,San Andres,27.5523,27.6502,-0.0978
+tmax_mean,2015,San Andres,27.418,27.6502,-0.2322
+tmax_mean,2016,San Andres,28.3013,27.6502,0.6511
+tmax_mean,2017,San Andres,28.0948,27.6502,0.4447
+tmax_mean,2018,San Andres,27.5628,27.6502,-0.0874
+tmax_mean,2019,San Andres,27.5536,27.6502,-0.0966
+tmax_mean,2020,San Andres,28.1765,27.6502,0.5264
+tmax_mean,2021,San Andres,27.632,27.6502,-0.0182
+tmax_mean,2022,San Andres,27.6057,27.6502,-0.0444
+tmax_mean,2023,San Andres,28.3212,27.6502,0.671
+tmax_mean,2024,San Andres,28.9579,27.6502,1.3078
+tmax_mean,2025,San Andres,28.3304,27.6502,0.6802
+tmax_mean,2026,San Andres,28.4277,27.6502,0.7776
 tmean,1984,Amazonia,24.5094,24.4069,0.1026
 tmean,1985,Amazonia,23.8977,24.4069,-0.5092
 tmean,1986,Amazonia,24.425,24.4069,0.0182
@@ -515,6 +558,49 @@ tmean,2023,Pacifica,25.7483,24.7466,1.0017
 tmean,2024,Pacifica,25.6014,24.7466,0.8548
 tmean,2025,Pacifica,25.1688,24.7466,0.4222
 tmean,2026,Pacifica,25.7626,24.7466,1.0159
+tmean,1984,San Andres,26.7529,27.0412,-0.2883
+tmean,1985,San Andres,26.4708,27.0412,-0.5704
+tmean,1986,San Andres,26.4859,27.0412,-0.5553
+tmean,1987,San Andres,26.8533,27.0412,-0.1879
+tmean,1988,San Andres,27.0187,27.0412,-0.0226
+tmean,1989,San Andres,26.4039,27.0412,-0.6373
+tmean,1990,San Andres,26.8951,27.0412,-0.1461
+tmean,1991,San Andres,26.7925,27.0412,-0.2487
+tmean,1992,San Andres,26.6507,27.0412,-0.3905
+tmean,1993,San Andres,26.8572,27.0412,-0.184
+tmean,1994,San Andres,26.9701,27.0412,-0.0711
+tmean,1995,San Andres,27.148,27.0412,0.1068
+tmean,1996,San Andres,26.733,27.0412,-0.3082
+tmean,1997,San Andres,26.9304,27.0412,-0.1108
+tmean,1998,San Andres,27.4195,27.0412,0.3782
+tmean,1999,San Andres,26.7116,27.0412,-0.3296
+tmean,2000,San Andres,26.7373,27.0412,-0.3039
+tmean,2001,San Andres,26.6786,27.0412,-0.3626
+tmean,2002,San Andres,27.0517,27.0412,0.0105
+tmean,2003,San Andres,27.2176,27.0412,0.1764
+tmean,2004,San Andres,26.7758,27.0412,-0.2654
+tmean,2005,San Andres,27.4097,27.0412,0.3685
+tmean,2006,San Andres,27.0475,27.0412,0.0063
+tmean,2007,San Andres,27.0053,27.0412,-0.0359
+tmean,2008,San Andres,26.7104,27.0412,-0.3308
+tmean,2009,San Andres,26.8828,27.0412,-0.1584
+tmean,2010,San Andres,27.6946,27.0412,0.6534
+tmean,2011,San Andres,26.957,27.0412,-0.0842
+tmean,2012,San Andres,27.1384,27.0412,0.0972
+tmean,2013,San Andres,26.9872,27.0412,-0.0541
+tmean,2014,San Andres,27.0744,27.0412,0.0332
+tmean,2015,San Andres,26.9881,27.0412,-0.0531
+tmean,2016,San Andres,27.6983,27.0412,0.6571
+tmean,2017,San Andres,27.3787,27.0412,0.3375
+tmean,2018,San Andres,26.9428,27.0412,-0.0984
+tmean,2019,San Andres,27.0122,27.0412,-0.0291
+tmean,2020,San Andres,27.635,27.0412,0.5938
+tmean,2021,San Andres,27.1198,27.0412,0.0785
+tmean,2022,San Andres,26.8848,27.0412,-0.1564
+tmean,2023,San Andres,27.8022,27.0412,0.761
+tmean,2024,San Andres,28.3264,27.0412,1.2852
+tmean,2025,San Andres,27.7436,27.0412,0.7024
+tmean,2026,San Andres,27.9892,27.0412,0.948
 tmin_mean,1984,Amazonia,22.0139,22.1712,-0.1572
 tmin_mean,1985,Amazonia,21.7988,22.1712,-0.3724
 tmin_mean,1986,Amazonia,22.1425,22.1712,-0.0287
@@ -773,3 +859,46 @@ tmin_mean,2023,Pacifica,23.7351,22.9666,0.7684
 tmin_mean,2024,Pacifica,23.9017,22.9666,0.935
 tmin_mean,2025,Pacifica,23.2567,22.9666,0.2901
 tmin_mean,2026,Pacifica,23.9317,22.9666,0.9651
+tmin_mean,1984,San Andres,26.0658,26.3258,-0.26
+tmin_mean,1985,San Andres,25.7964,26.3258,-0.5294
+tmin_mean,1986,San Andres,25.877,26.3258,-0.4488
+tmin_mean,1987,San Andres,26.1391,26.3258,-0.1867
+tmin_mean,1988,San Andres,26.3069,26.3258,-0.0189
+tmin_mean,1989,San Andres,25.7438,26.3258,-0.582
+tmin_mean,1990,San Andres,26.1806,26.3258,-0.1452
+tmin_mean,1991,San Andres,26.1691,26.3258,-0.1567
+tmin_mean,1992,San Andres,26.0276,26.3258,-0.2982
+tmin_mean,1993,San Andres,25.9747,26.3258,-0.3511
+tmin_mean,1994,San Andres,26.3437,26.3258,0.0179
+tmin_mean,1995,San Andres,26.4352,26.3258,0.1094
+tmin_mean,1996,San Andres,25.9672,26.3258,-0.3586
+tmin_mean,1997,San Andres,26.4048,26.3258,0.079
+tmin_mean,1998,San Andres,26.7098,26.3258,0.384
+tmin_mean,1999,San Andres,25.908,26.3258,-0.4178
+tmin_mean,2000,San Andres,26.0801,26.3258,-0.2456
+tmin_mean,2001,San Andres,25.9795,26.3258,-0.3463
+tmin_mean,2002,San Andres,26.3065,26.3258,-0.0193
+tmin_mean,2003,San Andres,26.4993,26.3258,0.1735
+tmin_mean,2004,San Andres,26.0066,26.3258,-0.3191
+tmin_mean,2005,San Andres,26.5039,26.3258,0.1782
+tmin_mean,2006,San Andres,26.3205,26.3258,-0.0053
+tmin_mean,2007,San Andres,26.212,26.3258,-0.1138
+tmin_mean,2008,San Andres,25.9696,26.3258,-0.3562
+tmin_mean,2009,San Andres,26.184,26.3258,-0.1418
+tmin_mean,2010,San Andres,26.9907,26.3258,0.665
+tmin_mean,2011,San Andres,26.1913,26.3258,-0.1345
+tmin_mean,2012,San Andres,26.3838,26.3258,0.058
+tmin_mean,2013,San Andres,26.2743,26.3258,-0.0515
+tmin_mean,2014,San Andres,26.5046,26.3258,0.1788
+tmin_mean,2015,San Andres,26.3839,26.3258,0.0581
+tmin_mean,2016,San Andres,26.9705,26.3258,0.6448
+tmin_mean,2017,San Andres,26.5299,26.3258,0.2041
+tmin_mean,2018,San Andres,26.1546,26.3258,-0.1712
+tmin_mean,2019,San Andres,26.3729,26.3258,0.0471
+tmin_mean,2020,San Andres,27.0146,26.3258,0.6888
+tmin_mean,2021,San Andres,26.5087,26.3258,0.1829
+tmin_mean,2022,San Andres,26.1581,26.3258,-0.1677
+tmin_mean,2023,San Andres,27.1679,26.3258,0.8422
+tmin_mean,2024,San Andres,27.6098,26.3258,1.2841
+tmin_mean,2025,San Andres,27.0697,26.3258,0.7439
+tmin_mean,2026,San Andres,27.408,26.3258,1.0823

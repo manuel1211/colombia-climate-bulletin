@@ -72,7 +72,7 @@ def _trazo(geometria):
 class Base:
     """Geometrías ya preparadas para dibujar."""
 
-    def __init__(self, regiones, carpeta):
+    def __init__(self, regiones, departamentos, carpeta):
         self.islas = _trazo(regiones[ARCHIPIELAGO])
         regiones = regiones.drop(ARCHIPIELAGO)
         self.regiones = {r: _trazo(g) for r, g in regiones.items()}
@@ -83,42 +83,45 @@ class Base:
         paises = gpd.read_file(carpeta / "paises.geojson")
         vecinos = paises[paises["country_co"] != "CO"].geometry.make_valid().intersection(marco)
         self.vecinos = [_trazo(g) for g in vecinos if not g.is_empty and "Polygon" in g.geom_type]
-        deptos = gpd.read_file(carpeta / "departamentos.geojson").geometry.make_valid().simplify(0.01)
-        self.deptos = [_trazo(g) for g in deptos if "Polygon" in g.geom_type]
+        self.deptos = [_trazo(g) for g in departamentos]
 
 
-def _recuadros(ax, base, campo, extent, cmap, norma):
+def _extension(campo, xyt):
+    dx, x0, dy, y0 = xyt
+    return x0, x0 + campo.shape[1] * dx, y0 + campo.shape[0] * dy, y0
+
+
+def _recuadros(ax, base, campo, xyt, nota, cmap, norma):
     """Las islas, unas 11 veces más grandes que el resto del mapa."""
+    dx, x0, dy, y0 = xyt
     for nombre, lon, lat, x in ISLAS:
         r = ax.inset_axes((x, BASE_RECUADRO, LADO_RECUADRO, LADO_RECUADRO), transform=ax.transData, zorder=6)
         r.set_facecolor("white")
         r.add_patch(PathPatch(base.islas, fc="#c9cdd3", ec="none"))
         im = r.imshow(np.ma.masked_invalid(campo), cmap=cmap, norm=norma, interpolation="nearest",
-                      extent=extent, zorder=2)
+                      extent=_extension(campo, xyt), zorder=2)
         im.set_clip_path(base.islas, r.transData)
         r.add_patch(PathPatch(base.islas, fc="none", ec="#1f2530", lw=0.6, zorder=4))
         m = LADO_ISLA / 2
         r.set(xlim=(lon - m, lon + m), ylim=(lat - m, lat + m), xticks=[], yticks=[], aspect="equal")
         r.spines[:].set(color="#8a919c", linewidth=0.7)
-        dentro = (abs(np.linspace(extent[0], extent[1], campo.shape[1], endpoint=False) - lon) < m)
-        filas = (abs(np.linspace(extent[3], extent[2], campo.shape[0], endpoint=False) - lat) < m)
-        sin_dato = not np.isfinite(campo[np.ix_(filas, dentro)]).any()
-        r.set_xlabel(nombre + ("\n(sin dato)" if sin_dato else ""), fontsize=7.5, color="#333c4e", labelpad=2)
+        hay_dato = np.isfinite(campo[int((lat - y0) / dy), int((lon - x0) / dx)])
+        r.set_xlabel(nombre + (nota if hay_dato else "\n(sin dato)"), fontsize=7.5, color="#333c4e", labelpad=2)
 
 
-def dibujar(ax, base, campo, xyt, variable, tipo, rotulos=False):
-    """Pinta el campo recortado a Colombia. `xyt` = (dx, x0, dy, y0) de la malla."""
+def dibujar(ax, base, campo, xyt, variable, tipo, rotulos=False, isla=None):
+    """Pinta el campo recortado a Colombia. `xyt` = (dx, x0, dy, y0) de la malla.
+
+    `isla`: (campo, malla) de ERA5 para los recuadros; sin él se usa el mismo campo.
+    """
     colores, limites, *_ = ESTILO[tipo][variable]
     cmap = ListedColormap(colores[1:-1]).with_extremes(under=colores[0], over=colores[-1])
     norma = BoundaryNorm(limites, len(limites) - 1)
     for t in base.vecinos:
         ax.add_patch(PathPatch(t, fc="#eef0f2", ec="white", lw=0.8))
     ax.add_patch(PathPatch(base.pais, fc="#c9cdd3", ec="none"))  # se ve donde no hay dato
-    dx, x0, dy, y0 = xyt
-    alto, ancho = campo.shape
-    extent = (x0, x0 + ancho * dx, y0 + alto * dy, y0)
     im = ax.imshow(np.ma.masked_invalid(campo), cmap=cmap, norm=norma, interpolation="nearest",
-                   extent=extent, zorder=2)
+                   extent=_extension(campo, xyt), zorder=2)
     recorte = PathPatch(base.pais, transform=ax.transData, fc="none", ec="none")
     ax.add_patch(recorte)
     im.set_clip_path(recorte)
@@ -134,7 +137,7 @@ def dibujar(ax, base, campo, xyt, variable, tipo, rotulos=False):
                     bbox={"fc": "white", "ec": "none", "alpha": 0.7, "pad": 1.5})
     ax.set(xlim=(VENTANA[0], VENTANA[2]), ylim=(VENTANA[1], VENTANA[3]), xticks=[], yticks=[], aspect="equal")
     ax.spines[:].set(color="#b9bfc8", linewidth=0.8)
-    _recuadros(ax, base, campo, extent, cmap, norma)
+    _recuadros(ax, base, *(isla or (campo, xyt)), "\n(ERA5)" if isla else "", cmap, norma)
     return im
 
 
@@ -169,25 +172,25 @@ def guardar(fig, ruta):
     Image.open(memoria).convert("RGB").quantize(256, dither=Image.Dither.NONE).save(ruta, optimize=True)
 
 
-def mapa(ruta, base, campo, xyt, variable, tipo, titulo, subtitulo):
+def mapa(ruta, base, campo, xyt, variable, tipo, titulo, subtitulo, isla=None):
     fig = plt.figure(figsize=(5.4, 7.6))
     fig.text(0.5, 0.965, titulo, ha="center", va="center", fontsize=15, weight="bold", color=AZUL)
     fig.text(0.5, 0.932, subtitulo, ha="center", va="center", fontsize=9, color=GRIS)
-    im = dibujar(fig.add_axes((0.03, 0.115, 0.94, 0.80)), base, campo, xyt, variable, tipo, rotulos=True)
+    im = dibujar(fig.add_axes((0.03, 0.115, 0.94, 0.80)), base, campo, xyt, variable, tipo, rotulos=True, isla=isla)
     barra(fig, fig.add_axes((0.1, 0.052, 0.8, 0.02)), im, variable, tipo)
     guardar(fig, ruta)
 
 
 def panel(ruta, base, paneles, titulo, subtitulo, nota):
-    """Cuatro anomalías en 2 x 2. `paneles`: [(título, campo, malla, variable)]."""
+    """Cuatro anomalías en 2 x 2. `paneles`: [(título, campo, malla, variable, isla)]."""
     fig = plt.figure(figsize=(9.4, 11.6))
     fig.text(0.5, 0.977, titulo, ha="center", va="center", fontsize=20, weight="bold", color=AZUL)
     fig.text(0.5, 0.952, subtitulo, ha="center", va="center", fontsize=11, color=GRIS)
-    for i, (nombre, campo, xyt, variable) in enumerate(paneles):
+    for i, (nombre, campo, xyt, variable, isla) in enumerate(paneles):
         x, y = 0.025 + 0.495 * (i % 2), 0.502 - 0.462 * (i // 2)
         ax = fig.add_axes((x, y, 0.385, 0.414))
         ax.set_title(nombre, fontsize=14, weight="bold", color=AZUL, pad=5)
-        im = dibujar(ax, base, campo, xyt, variable, "anom")
+        im = dibujar(ax, base, campo, xyt, variable, "anom", isla=isla)
         barra(fig, fig.add_axes((x + 0.397, y + 0.03, 0.014, 0.354)), im, variable, "anom", vertical=True)
     fig.text(0.5, 0.017, nota, ha="center", va="center", fontsize=9.5, color=GRIS)
     guardar(fig, ruta)

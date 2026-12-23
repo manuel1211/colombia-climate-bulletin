@@ -10,3 +10,7 @@
 
 - Todas las regiones tuvieron anomalías cálidas: las anomalías más marcadas fueron las de **Pacífica** (+1.08°C) y **Caribe** (+1.01°C), y la más débil, la de **Andina** (+0.58°C).
 - El 97% del territorio tuvo anomalías positivas; el 21% superó +1°C y el 0% estuvo por debajo de −1°C.
+
+### Archipiélago
+
+- En San Andrés, Providencia y Santa Catalina, junio de 2026 fue **el 4.º más cálido de 43** (1984–2026), con **27.7°C según ERA5**, **0.48°C por encima** del promedio 1991–2020 para junio.

@@ -78,11 +78,11 @@ def rango(valores, year):
     return int(valores.rank(ascending=False, method="min")[year]), len(valores), int(valores.idxmax())
 
 
-def ranking(trend, year):
+def ranking(trend, year, ambitos=AMBITOS):
     """Una fila por variable y ámbito, con el puesto de `year` entre los mismos meses de la serie."""
     filas = []
     for variable, meta in VARIABLES.items():
-        for region in AMBITOS:
+        for region in ambitos:
             sub = trend[(trend["variable"] == variable) & (trend["region"] == region)].set_index("year")
             if sub.empty:
                 continue

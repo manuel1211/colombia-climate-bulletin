@@ -97,11 +97,20 @@ def _periodo_3m(year, month):
     return f"{MESES[ini.month - 1]}{anio}–{MESES[fin.month - 1]} de {fin.year}"
 
 
+def _isla(rk, sujeto, mes, year, primer_year, valor, anomalia):
+    """Viñeta del archipiélago, o ninguna si la variable no tiene datos allí."""
+    if ARCHIPIELAGO not in rk.index:
+        return []
+    f = rk.loc[ARCHIPIELAGO]
+    return [f"En {NOMBRE_ARCHIPIELAGO}, {mes} de {year} {_fue(f['Frase'])}{sujeto} ({primer_year}–{year}), con "
+            f"**{valor.format(f['Valor'])}**, {_frente_al_promedio(f[anomalia[0]], *anomalia[1:], mes)}."]
+
+
 def narrativa_precip(resumen, ranking, tres_meses, year, month, primer_year):
     mes = MESES[month - 1]
     rk = _de(ranking, "precip")
     nac, area = rk.loc["Colombia"], resumen.set_index("Región").loc["Colombia"]
-    tri, isla = tres_meses.set_index("Región"), rk.loc[ARCHIPIELAGO]
+    tri = tres_meses.set_index("Región")
     return _documento(f"Precipitación — {mes} de {year}", {
         "Promedio nacional": [
             f"{mes.capitalize()} de {year} {_fue(nac['Frase'])} ({primer_year}–{year}), con una precipitación "
@@ -120,8 +129,7 @@ def narrativa_precip(resumen, ranking, tres_meses, year, month, primer_year):
             f"{area['% área <−30%']:.0f}% estuvo por debajo de −30%.",
         ],
         "Archipiélago": [
-            f"En {NOMBRE_ARCHIPIELAGO}, {mes} de {year} {_fue(isla['Frase'])} ({primer_year}–{year}), con "
-            f"**{isla['Valor']:.0f} mm**, {_frente_al_promedio(isla['Anomalía_%'], 1, '%', mes)}.",
+            *_isla(rk, "", mes, year, primer_year, "{:.0f} mm", ("Anomalía_%", 1, "%")),
         ],
     })
 
@@ -150,6 +158,7 @@ def narrativa_temp(resumen, ranking, year, month, primer_year):
             f"El {area['% área anom>0']:.0f}% del territorio tuvo anomalías positivas; el "
             f"{area['% área >+1°C']:.0f}% superó +1°C y el {area['% área <−1°C']:.0f}% estuvo por debajo de −1°C.",
         ],
+        "Archipiélago": _isla(rk, "", mes, year, primer_year, "{:.1f}°C según ERA5", ("Anomalía", 2, "°C")),
     })
 
 
@@ -164,5 +173,6 @@ def narrativa_humedad(ranking, year, month, primer_year):
             f"nacional de **{nac['Valor']:.1f}%** según ERA5-Land, "
             f"{_frente_al_promedio(nac['Anomalía'], 1, ' puntos porcentuales', mes)}.",
             frase_regiones(rk["Anomalía"][REGIONES].to_dict(), 1, " pp", "anomalías húmedas", "anomalías secas"),
+            *_isla(rk, "", mes, year, primer_year, "{:.1f}% según ERA5", ("Anomalía", 1, " puntos porcentuales")),
         ]
     return _documento(f"Humedad relativa y del suelo — {mes} de {year}", apartados)

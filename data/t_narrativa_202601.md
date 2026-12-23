@@ -10,3 +10,7 @@
 
 - Todas las regiones tuvieron anomalías frías: las anomalías más marcadas fueron las de **Orinoquía** (−0.69°C) y **Caribe** (−0.46°C), y la más débil, la de **Pacífica** (−0.23°C).
 - El 18% del territorio tuvo anomalías positivas; el 0% superó +1°C y el 11% estuvo por debajo de −1°C.
+
+### Archipiélago
+
+- En San Andrés, Providencia y Santa Catalina, enero de 2026 fue **el 9.º más cálido de 43** (1984–2026), con **26.3°C según ERA5**, **0.32°C por encima** del promedio 1991–2020 para enero.

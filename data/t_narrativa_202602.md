@@ -10,3 +10,7 @@
 
 - Hubo anomalías cálidas en **Amazonía** (+0.17°C) y anomalías frías en **Caribe** (−1.33°C), **Andina** (−0.58°C), **Orinoquía** (−0.36°C) y **Pacífica** (−0.30°C).
 - El 42% del territorio tuvo anomalías positivas; el 0% superó +1°C y el 18% estuvo por debajo de −1°C.
+
+### Archipiélago
+
+- En San Andrés, Providencia y Santa Catalina, febrero de 2026 fue **el 20.º más cálido de 43** (1984–2026), con **26.0°C según ERA5**, **0.03°C por encima** del promedio 1991–2020 para febrero.

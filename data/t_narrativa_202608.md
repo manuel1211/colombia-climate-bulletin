@@ -10,3 +10,7 @@
 
 - Todas las regiones tuvieron anomalías cálidas: las anomalías más marcadas fueron las de **Caribe** (+1.78°C) y **Pacífica** (+1.48°C), y la más débil, la de **Andina** (+1.05°C).
 - El 98% del territorio tuvo anomalías positivas; el 81% superó +1°C y el 0% estuvo por debajo de −1°C.
+
+### Archipiélago
+
+- En San Andrés, Providencia y Santa Catalina, agosto de 2026 fue **el 3.º más cálido de 43** (1984–2026), con **28.1°C según ERA5**, **0.86°C por encima** del promedio 1991–2020 para agosto.

@@ -160,11 +160,51 @@ def test_archipielago_aparte_del_promedio_nacional():
     islas = calculo.REGIONES.index("Amazonia") + 1
     datos = np.ones((1, 1, 6))
     datos[0, 0, islas] = 100
-    con = campos.series({"precip": campos.Campo(datos, [(2026, 1)], (1, 0, -1, 1))}, geo).set_index("region")["value"]
+    def serie(variable, extra=None):
+        c = {variable: campos.Campo(datos, [(2026, 1)], (1, 0, -1, 1)), **(extra or {})}
+        return campos.series(c, {variable: campos.pesos_por_unidad(c, variable, geo)}).set_index("region")["value"]
+
+    con = serie("precip")
     assert con["Colombia"] == pytest.approx(1) and con[calculo.ARCHIPIELAGO] == pytest.approx(100)
     datos[0, 0, islas] = np.nan
-    sin = campos.series({"tmean": campos.Campo(datos, [(2026, 1)], (1, 0, -1, 1))}, geo)
-    assert calculo.ARCHIPIELAGO not in set(sin["region"])
+    assert calculo.ARCHIPIELAGO not in serie("tmean").index
+    # Con ERA5 para las islas, solo cambia el archipiélago.
+    con_era5 = serie("tmean", {"tmean@islas": campos.Campo(np.full((1, 1, 6), 27.0), [(2026, 1)], (1, 0, -1, 1))})
+    assert con_era5[calculo.ARCHIPIELAGO] == pytest.approx(27) and con_era5["Colombia"] == pytest.approx(1)
+
+
+def test_medias_igual_a_media():
+    datos = np.array([[[1.0, np.nan, 4.0]], [[np.nan, np.nan, np.nan]]])
+    w = np.array([[1.0, 5.0, 2.0]])
+    assert campos.medias(datos, w) == pytest.approx([campos.media(d, w) for d in datos], nan_ok=True)
+
+
+def test_departamentos():
+    g, nombres = campos.leer_departamentos(publicar.RAIZ / "geo/departamentos.geojson")
+    assert len(g) == 33 and nombres["05"] == "Antioquia" and nombres["11"] == "Bogotá, D. C."
+    assert g.is_valid.all()
+    areas = g.set_crs(4326).to_crs("ESRI:102033").area / 1e6
+    assert 1_130_000 < areas.sum() < 1_145_000
+    assert areas["05"] == pytest.approx(63_000, rel=0.02)
+
+
+def test_departamentos_coherentes_con_sus_series_y_con_la_region_insular():
+    datos = publicar.RAIZ / "data"
+    for ruta in datos.glob("d_resumen_*.csv"):
+        year, month = int(ruta.stem[-6:-2]), int(ruta.stem[-2:])
+        res = pd.read_csv(ruta, dtype={"Código": str})
+        assert res.groupby("Variable").size().to_dict() == {
+            m["etiqueta"]: 32 if v == "sm" else 33 for v, m in calculo.VARIABLES.items()}
+        for codigo in ("05", "88"):
+            s = pd.read_csv(datos / f"departamentos/{codigo}.csv")
+            s = s[(s.year == year) & (s.month == month)].set_index("variable")["value"]
+            for v, meta in calculo.VARIABLES.items():
+                f = res[(res["Variable"] == meta["etiqueta"]) & (res["Código"] == codigo)]
+                if len(f):
+                    assert f["Valor"].iloc[0] == pytest.approx(s[v], abs=1e-3)
+        isla = pd.read_csv(datos / f"p_ranking_{ruta.stem[-6:]}.csv").set_index("Región").loc["San Andres"]
+        f = res[(res["Variable"] == "Precipitación") & (res["Código"] == "88")].iloc[0]
+        assert (f["Valor"], f["Rank"]) == (isla["Valor"], isla["Rank"])
 
 
 def test_mes_incompleto_no_se_publica(tmp_path, capsys):

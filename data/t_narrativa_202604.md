@@ -10,3 +10,7 @@
 
 - Todas las regiones tuvieron anomalías cálidas: las anomalías más marcadas fueron las de **Pacífica** (+0.85°C) y **Amazonía** (+0.75°C), y la más débil, la de **Andina** (+0.10°C).
 - El 85% del territorio tuvo anomalías positivas; el 4% superó +1°C y el 0% estuvo por debajo de −1°C.
+
+### Archipiélago
+
+- En San Andrés, Providencia y Santa Catalina, abril de 2026 fue **el 6.º más cálido de 43** (1984–2026), con **27.1°C según ERA5**, **0.37°C por encima** del promedio 1991–2020 para abril.

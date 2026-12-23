@@ -10,3 +10,7 @@
 
 - Todas las regiones tuvieron anomalías cálidas: las anomalías más marcadas fueron las de **Pacífica** (+1.78°C) y **Orinoquía** (+1.36°C), y la más débil, la de **Andina** (+1.05°C).
 - El 99% del territorio tuvo anomalías positivas; el 84% superó +1°C y el 0% estuvo por debajo de −1°C.
+
+### Archipiélago
+
+- En San Andrés, Providencia y Santa Catalina, octubre de 2026 fue **el 3.º más cálido de 43** (1984–2026), con **27.8°C según ERA5**, **0.83°C por encima** del promedio 1991–2020 para octubre.

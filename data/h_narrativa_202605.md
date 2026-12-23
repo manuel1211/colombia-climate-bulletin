@@ -4,6 +4,7 @@
 
 - Por la humedad relativa del aire, mayo de 2026 fue **el 6.º más seco de 43** (1984–2026), con una media nacional de **87.4%** según ERA5-Land, **1.2 puntos porcentuales por debajo** del promedio 1991–2020 para mayo.
 - Hubo anomalías secas en **Caribe** (−5.2 pp), **Pacífica** (−1.9 pp), **Andina** (−1.4 pp) y **Orinoquía** (−1.0 pp); cerca de lo normal: **Amazonía** (0.0 pp).
+- En San Andrés, Providencia y Santa Catalina, mayo de 2026 fue **el 4.º más seco de 43** (1984–2026), con **81.8% según ERA5**, **1.5 puntos porcentuales por debajo** del promedio 1991–2020 para mayo.
 
 ### Humedad del suelo
 

@@ -10,3 +10,7 @@
 
 - Todas las regiones tuvieron anomalías cálidas: las anomalías más marcadas fueron las de **Caribe** (+1.81°C) y **Pacífica** (+1.48°C), y la más débil, la de **Andina** (+1.10°C).
 - El 99% del territorio tuvo anomalías positivas; el 87% superó +1°C y el 0% estuvo por debajo de −1°C.
+
+### Archipiélago
+
+- En San Andrés, Providencia y Santa Catalina, septiembre de 2026 fue **el 3.º más cálido de 43** (1984–2026), con **28.1°C según ERA5**, **0.86°C por encima** del promedio 1991–2020 para septiembre.
