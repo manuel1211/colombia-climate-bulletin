@@ -1,16 +1,16 @@
 ## Precipitación — marzo 2026
 
-En marzo 2026, la precipitación media nacional fue de **176 mm**, equivalente a una anomalía de **-7.0%** respecto a 1991–2020 (más seco de lo normal). Un 7% del territorio superó +30% de anomalía. Un 20% estuvo más de 30% por debajo.
+En marzo de 2026, la precipitación media nacional estimada con CHIRPS fue de **176 mm**, con una anomalía de **-11.4%** respecto a 1991–2020 (más seco de lo normal). El 7% del territorio superó +30% de anomalía y el 20% estuvo por debajo de −30%.
 
-Los mayores excesos de precipitación se observaron en **Orinoquia y Andina**; la menor anomalía se registró en **Pacifica**.
+Todas las regiones tuvieron déficits: las anomalías más marcadas fueron las de **Pacífica** (-24.7%) y **Caribe** (-14.4%), y la más débil, la de **Orinoquía** (-1.2%).
 
-A escala nacional, marzo de 2026 fue el **Posición 31 de 36 (más lluvioso)**.
+A escala nacional, marzo de 2026 fue **el 6.º más seco de 36** (1991–2026).
 
 ### Rankings por región
 
-- **Colombia**: Posición 31 de 36 (más lluvioso) — 176 mm (-11.4%)
-- **Caribe**: Posición 22 de 36 (más lluvioso) — 42 mm (-14.4%)
-- **Andina**: Posición 23 de 36 (más lluvioso) — 154 mm (-1.7%)
-- **Pacifica**: Posición 32 de 36 (más lluvioso) — 214 mm (-24.7%)
-- **Orinoquia**: Posición 17 de 36 (más lluvioso) — 122 mm (-1.2%)
-- **Amazonia**: Posición 32 de 36 (más lluvioso) — 256 mm (-12.7%)
+- **Colombia**: 6.º más seco de 36 — 176 mm (-11.4%)
+- **Caribe**: 15.º más seco de 36 — 42 mm (-14.4%)
+- **Andina**: 14.º más seco de 36 — 154 mm (-1.7%)
+- **Pacífica**: 5.º más seco de 36 — 214 mm (-24.7%)
+- **Orinoquía**: 17.º más lluvioso de 36 — 122 mm (-1.2%)
+- **Amazonía**: 5.º más seco de 36 — 256 mm (-12.7%)

@@ -38,7 +38,7 @@ html{scroll-behavior:smooth}body{font-family:var(--fb);color:var(--ink);backgrou
 .rg li strong{display:block;font-size:13px;color:var(--acc);margin-bottom:1px}
 
 main{max-width:var(--mw);margin:0 auto;padding:0 var(--g)}
-.tabs{display:flex;gap:4px;border-bottom:2px solid var(--bd);margin:40px 0 0;overflow-x:auto}
+.tabs{scroll-margin-top:72px;display:flex;gap:4px;border-bottom:2px solid var(--bd);margin:40px 0 0;overflow-x:auto;overflow-y:hidden}
 .tabs button{font-family:var(--fb);font-size:14px;font-weight:600;padding:11px 22px;border:none;background:none;color:var(--ink3);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:color .2s,border-color .2s}
 .tabs button:hover{color:var(--ink)}.tabs button.active{color:var(--acc);border-bottom-color:var(--acc)}
 .tp{display:none;padding:32px 0 40px}.tp.active{display:block}
@@ -67,6 +67,7 @@ main{max-width:var(--mw);margin:0 auto;padding:0 var(--g)}
 
 .narr{background:var(--sf);border-left:4px solid var(--acc);padding:16px 20px;margin:20px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--ink2);line-height:1.6}
 .narr strong{color:var(--ink)}
+.narr h3{font-family:var(--fd);font-size:17px;color:var(--ink);margin-bottom:6px}.narr p+p{margin-top:10px}
 .caveat{font-size:13px;color:var(--ink3);font-style:italic;margin:8px 0 20px;padding-left:4px}
 
 .rk{background:var(--hl);border:1px solid #f0d78c;border-radius:8px;padding:18px 22px;margin:20px 0}
@@ -101,8 +102,8 @@ table.st .pos{color:var(--warm);font-weight:600}table.st .neg{color:var(--cool);
 <header class="hd"><div class="hd-in">
   <div class="hd-brand">Colombia <span>Climate Bulletin</span></div>
   <nav class="hd-nav">
-    <a href="#highlights">Resumen</a><a href="#temperatura" class="active">Temperatura</a>
-    <a href="#precipitacion">Precipitación</a><a href="#metodologia">Metodología</a>
+    <a href="#highlights">Resumen</a><a href="#temperatura" data-tab="temperatura" class="active">Temperatura</a>
+    <a href="#precipitacion" data-tab="precipitacion">Precipitación</a><a href="#metodologia">Metodología</a>
   </nav>
 </div></header>
 
@@ -151,7 +152,7 @@ table.st .pos{color:var(--warm);font-weight:600}table.st .neg{color:var(--cool);
       <option value="Orinoquia">Orinoquía</option><option value="Amazonia">Amazonía</option>
     </select></div>
     <div class="vb" id="t-vb">
-      <button class="active" data-view="march">Mes</button>
+      <button class="active" data-view="month">Mes</button>
       <button data-view="allmonths">Todos los meses</button>
       <button data-view="rolling12">Prom. 12 meses</button>
     </div>
@@ -163,7 +164,7 @@ table.st .pos{color:var(--warm);font-weight:600}table.st .neg{color:var(--cool);
       <div class="dl-row"><a id="t-dl2" href="#" download>⬇ PNG</a></div></div>
   </div>
   <div class="cc"><div id="t-chart" class="pc"></div></div>
-  <div class="rk" id="t-rk"><h4>📊 Ranking histórico — Temperatura</h4><div class="rk-grid" id="t-rk-grid"></div></div>
+  <div class="rk" id="t-rk"><h4>📊 Ranking histórico — Temperatura media</h4><div class="rk-grid" id="t-rk-grid"></div></div>
   <div class="ss"><h3>Resumen regional</h3>
     <table class="st" id="t-tbl"><thead><tr><th>Región</th><th class="n">T media (°C)</th><th class="n">Anomalía (°C)</th><th class="n">% área &gt;+1°C</th><th class="n">% área &lt;−1°C</th></tr></thead>
     <tbody><tr><td colspan="5" style="color:var(--ink3)">Cargando…</td></tr></tbody></table>
@@ -186,7 +187,7 @@ table.st .pos{color:var(--warm);font-weight:600}table.st .neg{color:var(--cool);
       <option value="Orinoquia">Orinoquía</option><option value="Amazonia">Amazonía</option>
     </select></div>
     <div class="vb" id="p-vb">
-      <button class="active" data-view="march">Mes</button>
+      <button class="active" data-view="month">Mes</button>
       <button data-view="allmonths">Todos los meses</button>
       <button data-view="rolling12">Prom. 12 meses</button>
     </div>
@@ -212,7 +213,7 @@ table.st .pos{color:var(--warm);font-weight:600}table.st .neg{color:var(--cool);
   <h3>Notas metodológicas</h3>
   <div class="meth-g">
     <div class="meth-c"><h4>Fuentes de datos</h4><p><strong>Temperatura:</strong> ERA5-Land daily aggregated (ECMWF), ~11 km. Es un producto de reanálisis, no de observación directa; representa condiciones atmosféricas modeladas y espacialmente consistentes.<br><strong>Precipitación:</strong> CHIRPS v2.0 (UCSB-CHG), ~5 km, combina climatología, imágenes satelitales y datos de estaciones. Diseñado para monitoreo de sequías y análisis de tendencias desde 1981.</p></div>
-    <div class="meth-c"><h4>Periodo de referencia</h4><p>Anomalías respecto a la climatología mensual <strong>1991–2020</strong> (WMO/Copernicus). Rankings calculados para el periodo <strong>1991–presente</strong>, consistente con la disponibilidad de CHIRPS y la climatología. Este boletín no realiza atribución causal de los patrones observados.</p></div>
+    <div class="meth-c"><h4>Periodo de referencia</h4><p>Anomalías respecto a la climatología mensual <strong>1991–2020</strong> (WMO/Copernicus). Rankings calculados para el periodo <strong>1991–presente</strong>, consistente con la disponibilidad de CHIRPS y la climatología. Las anomalías regionales comparan promedios espaciales: en precipitación, 100 × (P − climatología) / climatología. El promedio móvil de 12 meses de precipitación es la anomalía acumulada dividida por la climatología acumulada del mismo periodo. Este boletín no realiza atribución causal de los patrones observados.</p></div>
     <div class="meth-c"><h4>Limitaciones</h4><p>ERA5-Land suaviza gradientes altitudinales andinos (~11 km). CHIRPS puede subestimar eventos extremos en zonas con baja densidad de estaciones. Las regiones naturales se aproximan agrupando departamentos completos.<br><br><em>Nota: este boletín usa CHIRPS v2.0. CHIRPS v3 ya se encuentra disponible; futuras versiones evaluarán la transición metodológica.</em></p></div>
   </div>
 </section>
@@ -227,39 +228,43 @@ table.st .pos{color:var(--warm);font-weight:600}table.st .neg{color:var(--cool);
 </footer>
 
 <script>
-const MONTHS_AVAILABLE=[
-  {year:2026,month:3,name:'marzo'},
-  {year:2026,month:4,name:'abril'},
-];
+let months=[]; // data/index.json, generado por boletin.regenerar
 const MN={1:'enero',2:'febrero',3:'marzo',4:'abril',5:'mayo',6:'junio',7:'julio',8:'agosto',9:'septiembre',10:'octubre',11:'noviembre',12:'diciembre'};
 const REGS=['Caribe','Andina','Pacifica','Orinoquia','Amazonia'];
+const VL={tmean:'Temperatura media',tmax_mean:'Temperatura máxima media',tmin_mean:'Temperatura mínima media'};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1),lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
 const RL={Caribe:'Caribe',Andina:'Andina',Pacifica:'Pacífica',Orinoquia:'Orinoquía',Amazonia:'Amazonía',Colombia:'Colombia'};
 let C={refStart:1991,refEnd:2020,dataDir:'data',imgDir:'img'},mm='03';
 let tTr=[],tAl=[],tSu=[],tRk=[],pTr=[],pAl=[],pSu=[],pRk=[],tNr='',pNr='';
 
 // Init month selector
 const mSel=document.getElementById('month-sel');
-MONTHS_AVAILABLE.forEach((m,i)=>{const o=document.createElement('option');o.value=i;
-  o.textContent=`${m.name.charAt(0).toUpperCase()+m.name.slice(1)} ${m.year}`;
-  if(i===MONTHS_AVAILABLE.length-1)o.selected=true;mSel.appendChild(o);});
+async function init(){
+  try{const r=await fetch(`${C.dataDir}/index.json`,{cache:'no-cache'});if(r.ok)months=(await r.json()).meses;}catch(e){console.error(e);}
+  if(!months.length){document.getElementById('hl-content').innerHTML='<p>No se pudo cargar la lista de meses publicados.</p>';return;}
+  months.forEach((m,i)=>{const o=document.createElement('option');o.value=i;
+    o.textContent=`${cap(MN[m.month])} ${m.year}`;mSel.appendChild(o);});
+  mSel.value=months.length-1;setMonth(months.length-1);
+}
 
 function setMonth(idx){
-  const m=MONTHS_AVAILABLE[idx];C.year=m.year;C.month=m.month;C.monthName=m.name;
+  const m=months[idx];C.year=m.year;C.month=m.month;C.monthName=MN[m.month];
   mm=String(m.month).padStart(2,'0');
-  document.getElementById('hero-title').textContent=`Boletín Climático de Colombia — ${m.name} ${m.year}`;
-  document.getElementById('hl-title').textContent=`Aspectos destacados — ${m.name} ${m.year}`;
+  document.getElementById('hero-title').textContent=`Boletín Climático de Colombia — ${C.monthName} ${m.year}`;
+  document.getElementById('hl-title').textContent=`Aspectos destacados — ${C.monthName} ${m.year}`;
   updateImages();loadAllData();
 }
 function updateImages(){
   const y=C.year,mn=C.monthName,I=C.imgDir;
-  const t1=`${I}/t_tmean_current_${y}${mm}.png`,t2=`${I}/t_tmean_anom_${y}${mm}.png`;
+  const v=document.getElementById('t-var').value,vl=VL[v];
+  const t1=`${I}/t_${v}_current_${y}${mm}.png`,t2=`${I}/t_${v}_anom_${y}${mm}.png`;
   const p1=`${I}/p_total_${y}${mm}.png`,p2=`${I}/p_anom_pct_${y}${mm}.png`;
   document.getElementById('t-img1').src=t1;document.getElementById('t-img2').src=t2;
   document.getElementById('p-img1').src=p1;document.getElementById('p-img2').src=p2;
   document.getElementById('t-dl1').href=t1;document.getElementById('t-dl2').href=t2;
   document.getElementById('p-dl1').href=p1;document.getElementById('p-dl2').href=p2;
-  document.getElementById('t-c1').textContent=`Temperatura media del aire a 2 m · ${mn} ${y}. Fuente: ERA5-Land. Crédito: C3S/ECMWF.`;
-  document.getElementById('t-c2').textContent=`Anomalía de temperatura · ${mn} ${y} frente a 1991–2020. Fuente: ERA5-Land. Crédito: C3S/ECMWF.`;
+  document.getElementById('t-c1').textContent=`${vl} del aire a 2 m · ${mn} ${y}. Fuente: ERA5-Land. Crédito: C3S/ECMWF.`;
+  document.getElementById('t-c2').textContent=`Anomalía de ${lc(vl)} · ${mn} ${y} frente a 1991–2020. Fuente: ERA5-Land. Crédito: C3S/ECMWF.`;
   document.getElementById('p-c1').textContent=`Precipitación acumulada · ${mn} ${y}. Fuente: CHIRPS v2.0. Crédito: UCSB-CHG.`;
   document.getElementById('p-c2').textContent=`Anomalía porcentual de precipitación · ${mn} ${y} frente a 1991–2020. Fuente: CHIRPS v2.0. Crédito: UCSB-CHG.`;
   document.getElementById('t-dl-csv').href=`${C.dataDir}/t_resumen_${y}${mm}.csv`;
@@ -268,34 +273,68 @@ function updateImages(){
 mSel.addEventListener('change',function(){setMonth(parseInt(this.value));});
 
 // Tabs
-document.querySelectorAll('.tabs button').forEach(b=>{b.addEventListener('click',()=>{
-  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
-  document.querySelectorAll('.tp').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');});});
+function showTab(id){
+  document.querySelectorAll('.tabs button,.hd-nav a').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
+  document.querySelectorAll('.tp').forEach(x=>x.classList.toggle('active',x.id===id));
+  // Una gráfica creada con el panel oculto no conoce su ancho.
+  const ch=document.querySelector(`#${id} .pc`);if(ch.data)Plotly.Plots.resize(ch);
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.querySelectorAll('.hd-nav a[data-tab]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();showTab(a.dataset.tab);document.querySelector('.tabs').scrollIntoView();}));
 document.querySelectorAll('.vb').forEach(g=>{g.querySelectorAll('button').forEach(b=>{
   b.addEventListener('click',()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
   b.classList.add('active');if(g.id.startsWith('t'))renderTC();else renderPC();});});});
 
 function loadCSV(p){return new Promise(r=>{Papa.parse(p,{download:true,header:true,dynamicTyping:true,skipEmptyLines:true,complete:x=>r(x.data),error:()=>r([])});});}
 function loadText(p){return fetch(p).then(r=>r.ok?r.text():'').catch(()=>'');}
+let loadId=0;
 async function loadAllData(){
-  const d=C.dataDir,y=C.year;
-  [tTr,tAl,tSu,tRk,pTr,pAl,pSu,pRk]=await Promise.all([
+  const d=C.dataDir,y=C.year,id=++loadId;
+  const res=await Promise.all([
     loadCSV(`${d}/t_trend_${y}${mm}.csv`),loadCSV(`${d}/t_allmonths_${y}.csv`),
     loadCSV(`${d}/t_resumen_${y}${mm}.csv`),loadCSV(`${d}/t_ranking_${y}${mm}.csv`),
     loadCSV(`${d}/p_trend_${y}${mm}.csv`),loadCSV(`${d}/p_allmonths_${y}.csv`),
-    loadCSV(`${d}/p_resumen_${y}${mm}.csv`),loadCSV(`${d}/p_ranking_${y}${mm}.csv`)]);
-  [tNr,pNr]=await Promise.all([loadText(`${d}/t_narrativa_${y}${mm}.md`),loadText(`${d}/p_narrativa_${y}${mm}.md`)]);
+    loadCSV(`${d}/p_resumen_${y}${mm}.csv`),loadCSV(`${d}/p_ranking_${y}${mm}.csv`),
+    loadText(`${d}/t_narrativa_${y}${mm}.md`),loadText(`${d}/p_narrativa_${y}${mm}.md`)]);
+  if(id!==loadId)return; // ya se eligió otro mes
+  [tTr,tAl,tSu,tRk,pTr,pAl,pSu,pRk,tNr,pNr]=res;
+  // El archivo de todos los meses es anual: solo cuenta hasta el mes elegido.
+  const until=r=>r.year<C.year||(r.year===C.year&&r.month<=C.month);
+  tAl=tAl.filter(until);pAl=pAl.filter(until);
   renderAll();
 }
-function md2h(s){return s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');}
+function md2h(s){return s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').trim().split(/\n\s*\n/)
+  .map(b=>/^#+ /.test(b)?`<h3>${b.replace(/^#+ /,'')}</h3>`:`<p>${b.replace(/\n/g,'<br>')}</p>`).join('');}
 function F(v,d){return v!=null&&!isNaN(v)?Number(v).toFixed(d):'–';}
+// Con signo; lo que redondea a cero va sin signo.
+function S(v,d){const s=F(v,d);return Number(s)===0?F(0,d):(v>0?'+'+s:s);}
+function normal(v,d,hi,lo){return Number(F(v,d))===0?'cerca':`más ${v>0?hi:lo}`;}
+function cls(v,d,hi,lo){return Number(F(v,d))===0?'':(v>0?hi:lo);}
 
 function renderAll(){renderHL();renderNR();renderTT();renderPT();renderTRK();renderPRK();renderTC();renderPC();}
 
 function renderNR(){
-  document.getElementById('t-narr').innerHTML=tNr?md2h(tNr.split('###')[0]):'Sin datos disponibles.';
-  document.getElementById('p-narr').innerHTML=pNr?md2h(pNr.split('###')[0]):'Sin datos disponibles.';
+  document.getElementById('t-narr').innerHTML=tNr?md2h(tNr.split('\n### ')[0]):'Sin datos disponibles.';
+  document.getElementById('p-narr').innerHTML=pNr?md2h(pNr.split('\n### ')[0]):'Sin datos disponibles.';
+}
+
+// Promedio móvil de 12 meses frente al de un año antes. Por debajo de thr se considera cerca de lo normal.
+function trend(rows,name,unit,d,thr,hi,lo){
+  const get=y=>{const r=rows.find(x=>x.year===y&&x.month===C.month);return r&&r.rolling_12!=null?r.rolling_12:null;};
+  const now=get(C.year),prev=get(C.year-1);if(now===null)return'';
+  const sg=v=>Math.abs(v)<thr?0:Math.sign(v),sig=v=>v>0?hi:lo,a=sg(now),b=prev===null?0:sg(prev);
+  let t=`<li>Tendencia de ${name}: el promedio móvil de 12 meses está <strong>${a?(now>0?'por encima':'por debajo')+' de lo normal':'cerca de lo normal'}</strong> (${S(now,d)}${unit})`;
+  if(prev!==null){
+    t+=`; hace un año era ${S(prev,d)}${unit}. `;
+    if(Math.abs(now-prev)<thr)t+='El patrón se mantiene similar';
+    else if(a&&b&&a!==b)t+=`El patrón cambió: la señal pasó de ${sig(prev)} a ${sig(now)}`;
+    else if(b&&Math.abs(now)<Math.abs(prev))t+=`La señal ${sig(prev)} se ha debilitado`;
+    else if(b&&a)t+=`La señal ${sig(now)} se ha intensificado`;
+    else if(a)t+=`Ha surgido una señal ${sig(now)}`;
+    else t+=`El patrón se ha desplazado hacia condiciones más ${now>prev?hi:lo}s, dentro de lo normal`;
+  }
+  return t+'.</li>';
 }
 
 function renderHL(){
@@ -306,34 +345,18 @@ function renderHL(){
   h+='<div class="hl-t">🇨🇴 Nacional</div><ul>';
   const tN=tSu.find(r=>r['Región']==='Colombia'&&r['Variable']==='T media');
   if(tN){const a=tN['Anomalía media (°C)'];
-    h+=`<li>Temperatura media: <strong>${F(tN['T mes (°C)'],1)}°C</strong>, ${a>=0?'más cálido':'más frío'} de lo normal (${a>=0?'+':''}${F(a,2)}°C vs. 1991–2020).</li>`;}
+    h+=`<li>Temperatura media: <strong>${F(tN['T mes (°C)'],1)}°C</strong>, ${normal(a,2,'cálido','frío')} de lo normal (${S(a,2)}°C vs. 1991–2020).</li>`;}
   const pN=pSu.find(r=>r['Región']==='Colombia');
   if(pN){const a=pN['Anom. media (%)'];
-    h+=`<li>Precipitación: <strong>${a>=0?'más lluvioso':'más seco'}</strong> de lo normal (${a>=0?'+':''}${F(a,1)}%).</li>`;}
+    h+=`<li>Precipitación: <strong>${F(pN['Precip. media (mm)'],0)} mm</strong>, ${normal(a,1,'lluvioso','seco')} de lo normal (${S(a,1)}% vs. 1991–2020).</li>`;}
   const tR=tRk.find(r=>r['Región']==='Colombia'&&r['Variable']==='T media');
   if(tR)h+=`<li>Ranking temperatura: <strong>${tR['Frase']}</strong>.</li>`;
   const pR=pRk.find(r=>r['Región']==='Colombia');
   if(pR)h+=`<li>Ranking precipitación: <strong>${pR['Frase']}</strong>.</li>`;
 
   // ── Tendencia (promedio móvil 12 meses) ──
-  const tLast=tAl.filter(r=>r.variable==='tmean'&&r.region==='Colombia'&&r.rolling_12!=null);
-  if(tLast.length){
-    const last=tLast[tLast.length-1];
-    const val=last.rolling_12;
-    if(Math.abs(val)>0.1){
-      const dir=val>0?'por encima':'por debajo';
-      h+=`<li>Tendencia: el promedio móvil de 12 meses de temperatura se ubica <strong>${F(Math.abs(val),2)}°C ${dir}</strong> de la referencia, indicando condiciones ${val>0?'persistentemente cálidas':'persistentemente frías'}.</li>`;
-    }
-  }
-  const pLast=pAl.filter(r=>r.variable==='precip'&&r.region==='Colombia'&&r.rolling_12!=null);
-  if(pLast.length){
-    const last=pLast[pLast.length-1];
-    const val=last.rolling_12;
-    if(Math.abs(val)>5){
-      const dir=val>0?'por encima':'por debajo';
-      h+=`<li>Tendencia precipitación: el promedio móvil de 12 meses está <strong>${F(Math.abs(val),1)}% ${dir}</strong> de lo normal, sugiriendo un periodo ${val>0?'más húmedo':'más seco'} que el promedio reciente.</li>`;
-    }
-  }
+  h+=trend(tAl.filter(r=>r.variable==='tmean'&&r.region==='Colombia'),'temperatura','°C',2,0.1,'cálida','fría');
+  h+=trend(pAl.filter(r=>r.variable==='precip'&&r.region==='Colombia'),'precipitación','%',1,5,'húmeda','seca');
   h+='</ul>';
 
   // ── Regiones destacadas (solo top 3 o bottom 3) ──
@@ -341,20 +364,9 @@ function renderHL(){
   const tRegs=tRk.filter(r=>r['Variable']==='T media'&&r['Región']!=='Colombia');
   const pRegs=pRk.filter(r=>r['Región']!=='Colombia');
 
-  for(const r of tRegs){
-    const parts=r['Rank'].split('/');
-    const rank=parseInt(parts[0]), total=parseInt(parts[1]);
-    const coldRank=total-rank+1;
-    if(rank<=3) notables.push(`<strong>${RL[r['Región']]||r['Región']}</strong>: ${r['Frase']} (T: ${r['Anomalía']})`);
-    else if(coldRank<=3) notables.push(`<strong>${RL[r['Región']]||r['Región']}</strong>: ${r['Frase']} (T: ${r['Anomalía']})`);
-  }
-  for(const r of pRegs){
-    const parts=r['Rank'].split('/');
-    const rank=parseInt(parts[0]), total=parseInt(parts[1]);
-    const dryRank=total-rank+1;
-    if(rank<=3) notables.push(`<strong>${RL[r['Región']]||r['Región']}</strong>: ${r['Frase']} (${F(r['Anomalía_%'],1)}%)`);
-    else if(dryRank<=3) notables.push(`<strong>${RL[r['Región']]||r['Región']}</strong>: ${r['Frase']} (${F(r['Anomalía_%'],1)}%)`);
-  }
+  const notable=r=>{const [rank,total]=r['Rank'].split('/').map(Number);return rank<=3||total-rank+1<=3;};
+  for(const r of tRegs)if(notable(r))notables.push(`<strong>${RL[r['Región']]||r['Región']}</strong>: ${r['Frase']} (T: ${S(r['Anomalía'],2)}°C)`);
+  for(const r of pRegs)if(notable(r))notables.push(`<strong>${RL[r['Región']]||r['Región']}</strong>: ${r['Frase']} (P: ${S(r['Anomalía_%'],1)}%)`);
 
   if(notables.length){
     h+='<div class="hl-t">⚠️ Regiones con registros notables</div><ul>';
@@ -366,9 +378,9 @@ function renderHL(){
   h+='<div class="hl-t">📍 Resumen por región</div><ul class="rg">';
   for(const reg of REGS){const lb=RL[reg];const parts=[];
     const tr=tSu.find(r=>r['Región']===reg&&r['Variable']==='T media');
-    if(tr){const a=tr['Anomalía media (°C)'];parts.push(`T: ${a>=0?'+':''}${F(a,1)}°C`);}
+    if(tr){const a=tr['Anomalía media (°C)'];parts.push(`T: ${S(a,2)}°C`);}
     const pr=pSu.find(r=>r['Región']===reg);
-    if(pr){const a=pr['Anom. media (%)'];parts.push(`P: ${a>=0?'+':''}${F(a,0)}%`);}
+    if(pr){const a=pr['Anom. media (%)'];parts.push(`P: ${S(a,1)}%`);}
     h+=`<li><strong>${lb}</strong>${parts.join(' · ')}</li>`;}
   h+='</ul>';
   el.innerHTML=h||'<p>Sin datos disponibles.</p>';
@@ -384,12 +396,11 @@ function renderTT(){
   tb.innerHTML=rows.map(r=>{
     const a=r['Anomalía media (°C)'];
     const rk=tRk.find(x=>x['Región']===r['Región']&&x['Variable']==='T media');
-    const rkText=rk?rk['Rank']:'–';
-    const rkPhrase=rk?rk['Frase']:'';
+    const rkText=rk?cap(rk['Frase']):'–';
     return`<tr><td>${RL[r['Región']]||r['Región']}</td><td class="n">${F(r['T mes (°C)'],1)}</td>
-    <td class="n ${a>=0?'pos':'neg'}">${a>=0?'+':''}${F(a,2)}</td>
+    <td class="n ${cls(a,2,'pos','neg')}">${S(a,2)}</td>
     <td class="n">${F(r['% área >+1°C'],0)}%</td><td class="n">${F(r['% área <−1°C'],0)}%</td>
-    <td class="n" title="${rkPhrase}">${rkText}</td></tr>`;}).join('');
+    <td class="n">${rkText}</td></tr>`;}).join('');
 }
 function renderPT(){
   document.querySelector('#p-tbl thead').innerHTML=
@@ -399,12 +410,11 @@ function renderPT(){
   tb.innerHTML=pSu.map(r=>{
     const a=r['Anom. media (%)'];
     const rk=pRk.find(x=>x['Región']===r['Región']);
-    const rkText=rk?rk['Rank']:'–';
-    const rkPhrase=rk?rk['Frase']:'';
+    const rkText=rk?cap(rk['Frase']):'–';
     return`<tr><td>${RL[r['Región']]||r['Región']}</td><td class="n">${F(r['Precip. media (mm)'],0)}</td>
-    <td class="n ${a>=0?'neg':'pos'}">${a>=0?'+':''}${F(a,1)}%</td>
+    <td class="n ${cls(a,1,'neg','pos')}">${S(a,1)}%</td>
     <td class="n">${F(r['% área >+30%'],0)}%</td><td class="n">${F(r['% área <−30%'],0)}%</td>
-    <td class="n" title="${rkPhrase}">${rkText}</td></tr>`;}).join('');
+    <td class="n">${rkText}</td></tr>`;}).join('');
 }
 
 // Rankings — nacional + regional
@@ -416,8 +426,8 @@ function renderTRK(){
   el.innerHTML=order.map(reg=>{
     const r=rows.find(x=>x['Región']===reg);if(!r)return'';
     return`<div class="rk-card"><div class="rg-name">${RL[reg]||reg}</div>
-      <div class="rk-phrase">${r['Frase']}</div>
-      <div class="rk-detail">${F(r['Valor'],1)}°C · ${r['Anomalía']} · ${r['Percentil']}</div></div>`;
+      <div class="rk-phrase">${cap(r['Frase'])}</div>
+      <div class="rk-detail">${F(r['Valor'],1)}°C · ${S(r['Anomalía'],2)}°C · ${r['Percentil']}</div></div>`;
   }).join('');
 }
 function renderPRK(){
@@ -427,13 +437,13 @@ function renderPRK(){
   el.innerHTML=order.map(reg=>{
     const r=pRk.find(x=>x['Región']===reg);if(!r)return'';
     return`<div class="rk-card"><div class="rg-name">${RL[reg]||reg}</div>
-      <div class="rk-phrase">${r['Frase']}</div>
-      <div class="rk-detail">${F(r['Valor'],0)} mm · ${F(r['Anomalía_%'],1)}% · ${r['Percentil']}</div></div>`;
+      <div class="rk-phrase">${cap(r['Frase'])}</div>
+      <div class="rk-detail">${F(r['Valor'],0)} mm · ${S(r['Anomalía_%'],1)}% · ${r['Percentil']}</div></div>`;
   }).join('');
 }
 
 // Plotly
-function gv(pre){const b=document.querySelector(`#${pre}-vb button.active`);return b?b.dataset.view:'march';}
+function gv(pre){const b=document.querySelector(`#${pre}-vb button.active`);return b?b.dataset.view:'month';}
 const PL={template:'plotly_white',height:360,margin:{l:55,r:25,t:70,b:35}};
 const cr_t=`Periodo de referencia: ${C.refStart}–${C.refEnd} · Fuente: ERA5-Land · Crédito: C3S/ECMWF`;
 const cr_p=`Periodo de referencia: ${C.refStart}–${C.refEnd} · Fuente: CHIRPS v2.0 · Crédito: UCSB-CHG`;
@@ -441,19 +451,19 @@ const cr_p=`Periodo de referencia: ${C.refStart}–${C.refEnd} · Fuente: CHIRPS
 function renderTC(){
   const vk=document.getElementById('t-var').value,reg=document.getElementById('t-reg').value;
   const view=gv('t'),el=document.getElementById('t-chart'),mn=C.monthName;
-  if(view==='march'){
+  if(view==='month'){
     const d=tTr.filter(r=>r.variable===vk&&r.region===reg);if(!d.length){Plotly.purge(el);el.innerHTML='<p>Sin datos</p>';return;}
     Plotly.newPlot(el,[{type:'bar',x:d.map(r=>r.year),y:d.map(r=>r.anomaly),
       marker:{color:d.map(r=>r.anomaly>=0?'#d73027':'#2171b5'),line:{color:d.map(r=>r.year===C.year?'#333':'rgba(0,0,0,.1)'),width:d.map(r=>r.year===C.year?2.5:.3)}},
       hovertemplate:`${RL[reg]||reg}<br>Año: %{x}<br>Anomalía: %{y:+.2f}°C<extra></extra>`}],
-      {...PL,title:{text:`Anomalía de temperatura · ${mn}<br><sub>${cr_t}</sub>`},yaxis:{title:'Anomalía (°C)'},
+      {...PL,title:{text:`Anomalía de ${lc(VL[vk])} · ${mn} · ${RL[reg]||reg}<br><sub>${cr_t}</sub>`},yaxis:{title:'Anomalía (°C)'},
       shapes:[{type:'line',x0:0,x1:1,xref:'paper',y0:0,y1:0,line:{color:'#333',width:1}}]},{responsive:true});
   }else if(view==='allmonths'){
     const d=tAl.filter(r=>r.variable===vk&&r.region===reg);if(!d.length){Plotly.purge(el);el.innerHTML='<p>Sin datos</p>';return;}
     Plotly.newPlot(el,[{type:'bar',x:d.map(r=>r.date),y:d.map(r=>r.anomaly),
       marker:{color:d.map(r=>r.anomaly>=0?'#d73027':'#2171b5')},
       hovertemplate:`${RL[reg]||reg}<br>%{x|%b %Y}<br>Anomalía: %{y:+.2f}°C<extra></extra>`}],
-      {...PL,title:{text:`Anomalía mensual · ${RL[reg]||reg}<br><sub>${cr_t}</sub>`},yaxis:{title:'Anomalía (°C)'}},{responsive:true});
+      {...PL,title:{text:`Anomalía mensual · ${VL[vk]} · ${RL[reg]||reg}<br><sub>${cr_t}</sub>`},yaxis:{title:'Anomalía (°C)'}},{responsive:true});
   }else{
     const d=tAl.filter(r=>r.variable===vk&&r.region===reg&&r.rolling_12!=null);if(!d.length){Plotly.purge(el);el.innerHTML='<p>Sin datos</p>';return;}
     Plotly.newPlot(el,[
@@ -461,19 +471,19 @@ function renderTC(){
       {type:'scatter',x:d.map(r=>r.date),y:d.map(r=>Math.min(0,r.rolling_12)),fill:'tozeroy',fillcolor:'rgba(33,113,181,.5)',line:{width:0},hoverinfo:'skip',showlegend:false},
       {type:'scatter',x:d.map(r=>r.date),y:d.map(r=>r.rolling_12),mode:'lines',line:{color:'#333',width:1.2},
        hovertemplate:`${RL[reg]||reg}<br>%{x|%b %Y}<br>Prom. 12m: %{y:+.2f}°C<extra></extra>`,showlegend:false}],
-      {...PL,title:{text:`Promedio móvil 12 meses · ${RL[reg]||reg}<br><sub>${cr_t}</sub>`},yaxis:{title:'Anomalía 12m (°C)'},
+      {...PL,title:{text:`Promedio móvil 12 meses · ${VL[vk]} · ${RL[reg]||reg}<br><sub>${cr_t}</sub>`},yaxis:{title:'Anomalía 12m (°C)'},
       shapes:[{type:'line',x0:0,x1:1,xref:'paper',y0:0,y1:0,line:{color:'#333',width:1}}]},{responsive:true});
   }
 }
 
 function renderPC(){
   const reg=document.getElementById('p-reg').value,view=gv('p'),el=document.getElementById('p-chart'),mn=C.monthName;
-  if(view==='march'){
+  if(view==='month'){
     const d=pTr.filter(r=>r.variable==='precip'&&r.region===reg);if(!d.length){Plotly.purge(el);el.innerHTML='<p>Sin datos</p>';return;}
     Plotly.newPlot(el,[{type:'bar',x:d.map(r=>r.year),y:d.map(r=>r.anomaly_pct),
       marker:{color:d.map(r=>r.anomaly_pct>=0?'#2171b5':'#d73027'),line:{color:d.map(r=>r.year===C.year?'#333':'rgba(0,0,0,.1)'),width:d.map(r=>r.year===C.year?2.5:.3)}},
       hovertemplate:`${RL[reg]||reg}<br>Año: %{x}<br>Anomalía: %{y:+.1f}%<extra></extra>`}],
-      {...PL,title:{text:`Anomalía de precipitación · ${mn}<br><sub>${cr_p}</sub>`},yaxis:{title:'Anomalía (%)'},
+      {...PL,title:{text:`Anomalía de precipitación · ${mn} · ${RL[reg]||reg}<br><sub>${cr_p}</sub>`},yaxis:{title:'Anomalía (%)'},
       shapes:[{type:'line',x0:0,x1:1,xref:'paper',y0:0,y1:0,line:{color:'#333',width:1}}]},{responsive:true});
   }else if(view==='allmonths'){
     const d=pAl.filter(r=>r.variable==='precip'&&r.region===reg);if(!d.length){Plotly.purge(el);el.innerHTML='<p>Sin datos</p>';return;}
@@ -493,11 +503,11 @@ function renderPC(){
   }
 }
 
-document.getElementById('t-var').addEventListener('change',renderTC);
+document.getElementById('t-var').addEventListener('change',()=>{updateImages();renderTC();});
 document.getElementById('t-reg').addEventListener('change',renderTC);
 document.getElementById('p-reg').addEventListener('change',renderPC);
 
-setMonth(MONTHS_AVAILABLE.length-1);
+init();
 </script>
 </body>
 </html>

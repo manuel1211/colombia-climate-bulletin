@@ -1,16 +1,16 @@
 ## Precipitación — abril 2026
 
-En abril 2026, la precipitación media nacional fue de **266 mm**, equivalente a una anomalía de **-6.0%** respecto a 1991–2020 (más seco de lo normal). Un 8% del territorio superó +30% de anomalía. Un 11% estuvo más de 30% por debajo.
+En abril de 2026, la precipitación media nacional estimada con CHIRPS fue de **266 mm**, con una anomalía de **-6.8%** respecto a 1991–2020 (más seco de lo normal). El 8% del territorio superó +30% de anomalía y el 11% estuvo por debajo de −30%.
 
-Los mayores excesos de precipitación se observaron en **Orinoquia y Andina**; la menor anomalía se registró en **Pacifica**.
+Hubo excesos en **Orinoquía** (+17.9%) y déficits en **Pacífica** (-23.5%), **Caribe** (-19.8%), **Andina** (-11.1%) y **Amazonía** (-9.9%).
 
-A escala nacional, abril de 2026 fue el **Posición 13 de 36 (más seco que la mediana)**.
+A escala nacional, abril de 2026 fue **el 13.º más seco de 36** (1991–2026).
 
 ### Rankings por región
 
-- **Colombia**: Posición 13 de 36 (más seco que la mediana) — 266 mm (-6.8%)
-- **Caribe**: Posición 7 de 36 (más seco que la mediana) — 104 mm (-19.8%)
-- **Andina**: Posición 11 de 36 (más seco que la mediana) — 211 mm (-11.1%)
-- **Pacifica**: 1.er abril más seco de 36 — 277 mm (-23.5%)
-- **Orinoquia**: Posición 9 de 36 (más lluvioso que la mediana) — 312 mm (+17.9%)
-- **Amazonia**: Posición 9 de 36 (más seco que la mediana) — 316 mm (-9.9%)
+- **Colombia**: 13.º más seco de 36 — 266 mm (-6.8%)
+- **Caribe**: 7.º más seco de 36 — 104 mm (-19.8%)
+- **Andina**: 11.º más seco de 36 — 211 mm (-11.1%)
+- **Pacífica**: el más seco de 36 — 277 mm (-23.5%)
+- **Orinoquía**: 9.º más lluvioso de 36 — 312 mm (+17.9%)
+- **Amazonía**: 9.º más seco de 36 — 316 mm (-9.9%)
