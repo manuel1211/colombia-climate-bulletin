@@ -1,0 +1,13 @@
+Variable,Región,Valor (%),Clim. (%),Anomalía media (pp),% área anom>0,% área >+5 pp,% área <−5 pp
+Humedad relativa,Colombia,83.7027,85.5646,-1.8618,13.5,2.2,6.9
+Humedad relativa,Caribe,78.6018,82.6024,-4.0006,3.2,0.0,30.7
+Humedad relativa,Andina,79.5034,79.8409,-0.3375,37.5,7.6,7.0
+Humedad relativa,Pacifica,89.5106,91.1238,-1.6132,1.4,0.0,0.0
+Humedad relativa,Orinoquia,84.8217,86.6968,-1.8751,8.0,0.0,3.4
+Humedad relativa,Amazonia,87.0829,89.5946,-2.5117,2.1,0.0,3.0
+Humedad del suelo,Colombia,42.4756,43.456,-0.9803,25.7,0.6,6.9
+Humedad del suelo,Caribe,36.7088,41.0684,-4.3597,4.7,0.0,37.8
+Humedad del suelo,Andina,40.0357,41.1084,-1.0727,33.1,2.1,11.0
+Humedad del suelo,Pacifica,46.5444,46.6727,-0.1284,32.2,0.0,0.0
+Humedad del suelo,Orinoquia,45.708,45.9785,-0.2705,32.8,0.0,0.0
+Humedad del suelo,Amazonia,43.528,44.0184,-0.4904,20.4,0.0,0.0

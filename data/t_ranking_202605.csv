@@ -1,0 +1,19 @@
+Variable,Región,Valor,Anomalía,Rank,Percentil,Récord,Frase
+T media,Colombia,23.6569,0.493,7/43,p86,24.2°C (2024),7.º más cálido de 43
+T media,Caribe,27.4155,1.6393,1/43,p100,27.4°C (2026),el más cálido de 43
+T media,Andina,19.7871,0.7607,3/43,p95,19.9°C (2020),3.º más cálido de 43
+T media,Pacifica,25.7626,1.0159,1/43,p100,25.8°C (2026),el más cálido de 43
+T media,Orinoquia,25.2924,0.3044,11/43,p77,26.1°C (2024),11.º más cálido de 43
+T media,Amazonia,24.3916,-0.0153,21/43,p53,25.5°C (2024),21.º más cálido de 43
+Tmax,Colombia,27.1698,0.37,12/43,p74,28.0°C (2023),12.º más cálido de 43
+Tmax,Caribe,31.2255,1.8781,1/43,p100,31.2°C (2026),el más cálido de 43
+Tmax,Andina,23.5539,0.7766,4/43,p93,23.8°C (2020),4.º más cálido de 43
+Tmax,Pacifica,28.7814,1.0269,3/43,p95,29.0°C (2023),3.º más cálido de 43
+Tmax,Orinoquia,28.7261,0.212,16/43,p65,29.8°C (2023),16.º más cálido de 43
+Tmax,Amazonia,27.731,-0.3957,32/43,p28,29.4°C (2023),12.º más frío de 43
+Tmin,Colombia,21.3259,0.5539,6/43,p88,21.9°C (2024),6.º más cálido de 43
+Tmin,Caribe,24.6025,1.2664,1/43,p100,24.6°C (2026),el más cálido de 43
+Tmin,Andina,17.0699,0.7495,4/43,p93,17.4°C (2024),4.º más cálido de 43
+Tmin,Pacifica,23.9317,0.9651,1/43,p100,23.9°C (2026),el más cálido de 43
+Tmin,Orinoquia,23.0731,0.4343,7/43,p86,23.9°C (2024),7.º más cálido de 43
+Tmin,Amazonia,22.3743,0.2032,12/43,p74,23.2°C (2024),12.º más cálido de 43

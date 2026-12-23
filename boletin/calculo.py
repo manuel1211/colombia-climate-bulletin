@@ -2,9 +2,47 @@
 
 import pandas as pd
 
+REF = (1991, 2020)
 REGIONES = ["Caribe", "Andina", "Pacifica", "Orinoquia", "Amazonia"]
 AMBITOS = ["Colombia", *REGIONES]
-VARIABLES_T = {"tmean": "T media", "tmax_mean": "Tmax", "tmin_mean": "Tmin"}
+
+# grupo: prefijo de los archivos. umbral: anomalía que define las áreas extremas.
+VARIABLES = {
+    "tmean": {"grupo": "t", "etiqueta": "T media", "alto": "cálido", "bajo": "frío",
+              "dec": 1, "unidad": "°C", "umbral": 1},
+    "tmax_mean": {"grupo": "t", "etiqueta": "Tmax", "alto": "cálido", "bajo": "frío",
+                  "dec": 1, "unidad": "°C", "umbral": 1},
+    "tmin_mean": {"grupo": "t", "etiqueta": "Tmin", "alto": "cálido", "bajo": "frío",
+                  "dec": 1, "unidad": "°C", "umbral": 1},
+    "precip": {"grupo": "p", "etiqueta": "Precipitación", "alto": "lluvioso", "bajo": "seco",
+               "dec": 0, "unidad": " mm", "umbral": 30},
+    "rh": {"grupo": "h", "etiqueta": "Humedad relativa", "alto": "húmedo", "bajo": "seco",
+           "dec": 1, "unidad": "%", "umbral": 5},
+    "sm": {"grupo": "h", "etiqueta": "Humedad del suelo", "alto": "húmedo", "bajo": "seco",
+           "dec": 1, "unidad": "%", "umbral": 5},
+}
+
+
+def variables_de(grupo):
+    return [v for v, meta in VARIABLES.items() if meta["grupo"] == grupo]
+
+
+def con_anomalias(series):
+    """Agrega clim (media 1991-2020 del mes), anomaly, anomaly_pct, date y rolling_12."""
+    df = series.sort_values(["variable", "region", "year", "month"], ignore_index=True)
+    clave = ["variable", "region", "month"]
+    clim = df[df["year"].between(*REF)].groupby(clave)["value"].mean().rename("clim")
+    df = df.join(clim, on=clave)
+    df["anomaly"] = df["value"] - df["clim"]
+    df["anomaly_pct"] = 100 * df["anomaly"] / df["clim"]
+    df["date"] = pd.to_datetime(df[["year", "month"]].assign(day=1)).dt.strftime("%Y-%m-%d")
+    df["rolling_12"] = (
+        df.groupby(["variable", "region"])["anomaly"].transform(lambda s: s.rolling(12).mean())
+    )
+    lluvia = df["variable"] == "precip"
+    if lluvia.any():
+        df.loc[lluvia, "rolling_12"] = rolling_12_precip(df[lluvia])
+    return df
 
 
 def rolling_12_precip(df):
@@ -39,57 +77,39 @@ def rango(valores, year):
     return int(valores.rank(ascending=False, method="min")[year]), len(valores), int(valores.idxmax())
 
 
-def _filas(trend, variable, year):
-    sub = trend[trend["variable"] == variable]
+def ranking(trend, year):
+    """Una fila por variable y ámbito, con el puesto de `year` entre los mismos meses de la serie."""
+    filas = []
+    for variable, meta in VARIABLES.items():
+        for region in AMBITOS:
+            sub = trend[(trend["variable"] == variable) & (trend["region"] == region)].set_index("year")
+            if sub.empty:
+                continue
+            rank, n, record = rango(sub["value"], year)
+            fila = sub.loc[year]
+            filas.append({
+                "Variable": meta["etiqueta"],
+                "Región": region,
+                "Valor": fila["value"],
+                "Anomalía": fila["anomaly"],
+                "Anomalía_%": fila["anomaly_pct"],
+                "Rank": f"{rank}/{n}",
+                "Percentil": f"p{100 * (n - rank + 1) / n:.0f}",
+                "Récord": f"{sub['value'].max():.{meta['dec']}f}{meta['unidad']} ({record})",
+                "Frase": posicion(rank, n, meta["alto"], meta["bajo"]),
+            })
+    return pd.DataFrame(filas)
+
+
+def persistencia_3m(mensual, year, month):
+    """Precipitación acumulada en los 3 meses que terminan en year-month, frente a su climatología."""
+    fin = pd.Period(year=year, month=month, freq="M")
+    trimestre = [((fin - k).year, (fin - k).month) for k in (2, 1, 0)]
+    p = mensual[mensual["variable"] == "precip"].set_index(["region", "year", "month"])
+    filas = []
     for region in AMBITOS:
-        serie = sub[sub["region"] == region].set_index("year")
-        rank, n, record = rango(serie["value"], year)
-        yield region, serie.loc[year], rank, n, record, serie["value"].max()
-
-
-def _percentil(rank, n):
-    return f"p{100 * (n - rank + 1) / n:.0f}"
-
-
-def ranking_precip(trend, year):
-    return pd.DataFrame(
-        {
-            "Región": region,
-            "Valor": fila["value"],
-            "Anomalía_mm": fila["anomaly"],
-            "Anomalía_%": fila["anomaly_pct"],
-            "Rank": f"{rank}/{n}",
-            "Percentil": _percentil(rank, n),
-            "Récord": f"{maximo:.0f} mm ({record})",
-            "Frase": posicion(rank, n, "lluvioso", "seco"),
-        }
-        for region, fila, rank, n, record, maximo in _filas(trend, "precip", year)
-    )
-
-
-def ranking_temp(trend, year):
-    return pd.DataFrame(
-        {
-            "Variable": etiqueta,
-            "Región": region,
-            "Valor": fila["value"],
-            "Anomalía": fila["anomaly"],
-            "Rank": f"{rank}/{n}",
-            "Percentil": _percentil(rank, n),
-            "Récord": f"{maximo:.1f}°C ({record})",
-            "Frase": posicion(rank, n, "cálido", "frío"),
-        }
-        for variable, etiqueta in VARIABLES_T.items()
-        for region, fila, rank, n, record, maximo in _filas(trend, variable, year)
-    )
-
-
-def resumen_precip(resumen, ranking):
-    """Pone en el resumen la anomalía regional (promedios espaciales primero).
-
-    El notebook guarda ahí la media de anomalías por píxel, que no coincide con el ranking.
-    Los percentiles y las áreas siguen siendo la distribución por píxel.
-    """
-    salida = resumen.copy()
-    salida["Anom. media (%)"] = salida["Región"].map(ranking.set_index("Región")["Anomalía_%"])
-    return salida
+        meses = p.loc[[(region, *ym) for ym in trimestre]]
+        total, clim = meses["value"].sum(), meses["clim"].sum()
+        filas.append({"Región": region, "Acum. 3M (mm)": total, "Clim. 3M (mm)": clim,
+                      "Anom. 3M (%)": 100 * (total - clim) / clim})
+    return pd.DataFrame(filas)

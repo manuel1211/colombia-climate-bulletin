@@ -1,16 +1,21 @@
-import json
-import shutil
+from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
+from shapely.geometry import box
 
-from boletin import calculo, narrativa, regenerar
+from boletin import calculo, campos, narrativa, publicar
 
-DATOS = regenerar.RAIZ / "data"
+DATOS = Path(__file__).parent / "datos"  # series v2 publicadas en mayo de 2026: valores de control
 
 
 def trend(ym, v="p"):
-    return regenerar.leer(DATOS / f"{v}_trend_{ym}.csv")
+    return pd.read_csv(DATOS / f"{v}_trend_{ym}.csv").assign(anomaly_pct=lambda d: 100 * d["anomaly"] / d["clim"])
+
+
+def fila(tabla, etiqueta, region):
+    return tabla[(tabla["Variable"] == etiqueta) & (tabla["Región"] == region)].iloc[0]
 
 
 @pytest.mark.parametrize("rank, n, esperado", [
@@ -26,25 +31,23 @@ def test_posicion(rank, n, esperado):
     assert calculo.posicion(rank, n, "lluvioso", "seco") == esperado
 
 
-def test_control_precip():
-    marzo = calculo.ranking_precip(trend("202603"), 2026).set_index("Región")
-    abril = calculo.ranking_precip(trend("202604"), 2026).set_index("Región")
-    col, pac = marzo.loc["Colombia"], abril.loc["Pacifica"]
-    assert (round(col["Valor"], 1), round(col["Anomalía_%"], 1)) == (176.2, -11.4)
-    assert (col["Rank"], col["Frase"]) == ("31/36", "6.º más seco de 36")
-    assert (round(pac["Valor"], 1), round(pac["Anomalía_%"], 1)) == (277.5, -23.5)
-    assert (pac["Rank"], pac["Frase"]) == ("36/36", "el más seco de 36")
+@pytest.mark.parametrize("ym, region, valor, pct, rank, frase", [
+    ("202603", "Colombia", 176.2, -11.4, "31/36", "6.º más seco de 36"),
+    ("202604", "Pacifica", 277.5, -23.5, "36/36", "el más seco de 36"),
+])
+def test_control_precip(ym, region, valor, pct, rank, frase):
+    f = fila(calculo.ranking(trend(ym), 2026), "Precipitación", region)
+    assert (round(f["Valor"], 1), round(f["Anomalía_%"], 1), f["Rank"], f["Frase"]) == (valor, pct, rank, frase)
 
 
 def test_control_temp():
-    col = calculo.ranking_temp(trend("202604", "t"), 2026).iloc[0]
-    assert (col["Variable"], col["Región"]) == ("T media", "Colombia")
-    assert (round(col["Valor"], 1), round(col["Anomalía"], 2)) == (24.0, 0.44)
-    assert (col["Rank"], col["Frase"]) == ("7/36", "7.º más cálido de 36")
+    f = fila(calculo.ranking(trend("202604", "t"), 2026), "T media", "Colombia")
+    assert (round(f["Valor"], 1), round(f["Anomalía"], 2), f["Rank"]) == (24.0, 0.44, "7/36")
+    assert f["Frase"] == "7.º más cálido de 36"
 
 
 def test_rolling_control():
-    df = regenerar.leer(DATOS / "p_allmonths_2026.csv")
+    df = pd.read_csv(DATOS / "p_allmonths_v2.csv")
     df["r"] = calculo.rolling_12_precip(df)
     abril = df[(df.year == 2026) & (df.month == 4)].set_index("region")["r"]
     assert round(abril["Colombia"], 1) == 4.4
@@ -59,6 +62,34 @@ def test_rolling_pondera_y_cruza_el_ano():
     r = calculo.rolling_12_precip(df.iloc[::-1])
     assert r[11] == pytest.approx(100 * 20 / 1110)
     assert r.drop(11).isna().all()
+
+
+@pytest.mark.parametrize("year, month, esperado", [
+    (2027, 1, [(2026, 11), (2026, 12), (2027, 1)]),
+    (2027, 2, [(2026, 12), (2027, 1), (2027, 2)]),
+    (2027, 3, [(2027, 1), (2027, 2), (2027, 3)]),
+])
+def test_persistencia_cruza_el_ano(year, month, esperado):
+    # Cada mes vale un número distinto, así la suma delata qué meses se usaron.
+    filas = [("precip", y, m, r, y * 100.0 + m, 10.0) for y in (2026, 2027) for m in range(1, 13) for r in calculo.AMBITOS]
+    df = pd.DataFrame(filas, columns=["variable", "year", "month", "region", "value", "clim"])
+    f = calculo.persistencia_3m(df, year, month).iloc[0]
+    assert f["Acum. 3M (mm)"] == sum(y * 100 + m for y, m in esperado)
+    assert f["Clim. 3M (mm)"] == 30
+
+
+@pytest.mark.parametrize("month, texto", [
+    (1, "noviembre de 2026–enero de 2027"), (2, "diciembre de 2026–febrero de 2027"), (3, "enero–marzo de 2027"),
+])
+def test_nombre_del_trimestre(month, texto):
+    assert narrativa._periodo_3m(2027, month) == texto
+
+
+def test_anomalias_climatologia_1991_2020():
+    filas = [("tmean", y, m, "Colombia", 20.0 + (y > 2020)) for y in range(1984, 2027) for m in range(1, 13)]
+    df = calculo.con_anomalias(pd.DataFrame(filas, columns=["variable", "year", "month", "region", "value"]))
+    assert (df["clim"] == 20).all()
+    assert df["rolling_12"].iloc[:11].isna().all() and df["rolling_12"].iloc[-1] == 1
 
 
 def frase(*valores):
@@ -94,40 +125,53 @@ def test_con_signo():
     assert [narrativa.con_signo(v, 2) for v in (0.734, -1.2, 0.001, -0.001)] == ["+0.73", "−1.20", "0.00", "0.00"]
 
 
-@pytest.fixture
-def copia(tmp_path):
-    shutil.copytree(DATOS, tmp_path / "data")
-    (tmp_path / "img").mkdir()
-    for png in (regenerar.RAIZ / "img").glob("*.png"):
-        (tmp_path / "img" / png.name).touch()
-    return tmp_path
+def test_record():
+    assert narrativa._record("262 mm (2012)", "lluvioso", "marzo", 2026) == [
+        "El marzo más lluvioso de la serie fue el de 2012, con 262 mm."]
+    assert narrativa._record("30.1°C (2026)", "cálido", "mayo", 2026) == []
 
 
-def test_regenerar_es_idempotente_y_coherente(copia):
-    regenerar.regenerar(copia)
-    primera = {f.name: f.read_bytes() for f in (copia / "data").iterdir()}
-    regenerar.regenerar(copia)
-    assert primera == {f.name: f.read_bytes() for f in (copia / "data").iterdir()}
-    for ym in ("202603", "202604"):
-        res = regenerar.leer(copia / "data" / f"p_resumen_{ym}.csv").set_index("Región")["Anom. media (%)"]
-        rank = regenerar.leer(copia / "data" / f"p_ranking_{ym}.csv").set_index("Región")["Anomalía_%"]
-        assert res.to_dict() == rank.to_dict()
+def test_pesos_fraccion_de_celda_y_latitud():
+    campo = campos.Campo(np.zeros((1, 2, 2)), [(2026, 1)], (1, 0, -1, 1))  # lat de +1 a -1, lon de 0 a 2
+    w = campo.pesos(box(0, -1, 1.5, 1))
+    assert w[0, 1] / w[0, 0] == pytest.approx(0.5)
+    assert w[0, 0] == pytest.approx(np.cos(np.radians(0.5)))
 
 
-def test_mes_incompleto_no_se_publica(copia, capsys):
-    (copia / "img" / "p_total_202604.png").unlink()
-    regenerar.regenerar(copia)
-    assert json.loads((copia / "data" / "index.json").read_text()) == {"meses": [{"year": 2026, "month": 3}]}
-    assert "img/p_total_202604.png" in capsys.readouterr().err
+def test_media_y_area_ignoran_celdas_sin_dato():
+    v, w = np.array([1.0, np.nan, 4.0]), np.array([1.0, 5.0, 2.0])
+    assert campos.media(v, w) == pytest.approx(3)
+    assert campos.area(v > 2, v, w) == 66.7
+    assert np.isnan(campos.media(np.array([np.nan]), np.array([1.0])))
 
 
-def test_narrativa_nacional():
-    rank = calculo.ranking_precip(trend("202603"), 2026)
-    texto = narrativa.narrativa_precip(regenerar.leer(DATOS / "p_resumen_202603.csv"), rank, 2026, 3, 1991)
-    assert "Marzo de 2026 fue **el 6.º más seco de 36** (1991–2026)" in texto
-    assert "**11.4% por debajo** del promedio 1991–2020 para marzo" in texto
-    assert "El marzo más lluvioso de la serie fue el de 2012, con 262 mm." in texto
+def test_regiones_naturales():
+    g = campos.leer_regiones(publicar.RAIZ / "geo/regiones.geojson")
+    assert list(g.index) == calculo.REGIONES
+    areas = g.set_crs(4326).to_crs("ESRI:102033").area / 1e6
+    assert 1_120_000 < areas.sum() < 1_145_000
+    # Límites naturales: la Pacífica es la franja costera, no cuatro departamentos (~131 000 km²).
+    assert areas["Pacifica"] < 90_000
 
 
-def test_record_del_mes_en_curso():
-    assert narrativa._record("30.1°C (2026)", "cálido", "mayo", 2026) == "Es el mayo más cálido de la serie."
+def test_mes_incompleto_no_se_publica(tmp_path, capsys):
+    for a in publicar.archivos_mes(2026, 3) + publicar.archivos_mes(2026, 4):
+        (tmp_path / a).parent.mkdir(exist_ok=True)
+        (tmp_path / a).touch()
+    (tmp_path / "img/panel_202604.png").unlink()
+    assert publicar.escribir_indice(tmp_path) == [{"year": 2026, "month": 3}]
+    assert "img/panel_202604.png" in capsys.readouterr().err
+
+
+def test_datos_publicados_coherentes():
+    """Una misma magnitud tiene un solo valor en resumen, ranking y serie."""
+    datos = publicar.RAIZ / "data"
+    for ruta in datos.glob("p_resumen_*.csv"):
+        ym = ruta.stem[-6:]
+        res = pd.read_csv(ruta).set_index("Región")
+        rk = pd.read_csv(datos / f"p_ranking_{ym}.csv").set_index("Región")
+        serie = pd.read_csv(datos / f"p_allmonths_{ym[:4]}.csv")
+        mes = serie[(serie.year == int(ym[:4])) & (serie.month == int(ym[4:]))].set_index("region")
+        for r in calculo.AMBITOS:
+            assert res.loc[r, "Anom. media (%)"] == rk.loc[r, "Anomalía_%"] == mes.loc[r, "anomaly_pct"]
+            assert res.loc[r, "Precip. media (mm)"] == rk.loc[r, "Valor"] == mes.loc[r, "value"]

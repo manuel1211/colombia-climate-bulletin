@@ -1,2 +1,9 @@
-pandas>=2.0
-pytest>=8.0
+earthengine-api
+geopandas
+matplotlib
+numpy
+pandas
+pillow
+pytest
+rasterio
+shapely

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Boletín Climático de Colombia</title>
-<meta name="description" content="Boletín mensual de temperatura y precipitación de Colombia y sus regiones naturales frente a 1991–2020.">
+<meta name="description" content="Boletín mensual de temperatura, precipitación y humedad de Colombia y sus regiones naturales frente a 1991–2020.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
@@ -54,8 +54,7 @@ figure{margin:20px 0}
 figcaption{font-size:14px;font-style:italic;color:var(--grey);margin-top:10px;line-height:1.5}
 .maps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .maps img{display:block;width:100%;height:auto}
-/* PNG del diseño anterior: se oculta la franja vacía inferior; la descarga es el archivo completo. */
-.maps img.crop{aspect-ratio:963/1306;object-fit:cover;object-position:top}
+.panel{display:block;width:100%;height:auto;max-width:800px;margin:0 auto}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
 caption{text-align:left;font-size:14px;font-style:italic;color:var(--grey);padding-bottom:8px}
@@ -97,27 +96,34 @@ td{border-bottom:1px solid var(--line);padding:8px 10px;white-space:nowrap}
       <div class="box">
         <div id="chart" class="pc"></div>
         <div class="opt" id="o-view" role="group" aria-label="Periodo de la gráfica"></div>
-        <div class="opt" data-tv role="group" aria-label="Variable de temperatura"></div>
+        <div class="opt" data-tv role="group" aria-label="Variable"></div>
         <div class="opt"><label for="reg">Ámbito:</label><select id="reg"></select></div>
       </div>
       <figcaption id="c-cap"></figcaption>
     </figure>
     <ul id="b-nac"></ul>
+    <div id="s-tres"><h3 id="tres">Los últimos 3 meses</h3><ul id="b-tres"></ul></div>
     <h3 id="doce"></h3>
     <p id="p-doce"></p>
     <ul id="b-doce"></ul>
 
     <h2 id="regional">2. Panorama regional</h2>
     <h3 id="mes2"></h3>
+    <figure id="f-panel">
+      <div class="dl"><a id="pn-dl" download>⬇ Imagen original (PNG)</a></div>
+      <div class="box"><img id="pn" class="panel" width="1598" height="1972"></div>
+      <figcaption>Anomalías de precipitación, humedad relativa del aire, humedad del suelo (0–7 cm) y temperatura del aire frente al promedio 1991–2020 del mismo mes. Fuente: CHIRPS v3 (precipitación) y ERA5-Land. Crédito: UCSB-CHC y C3S/ECMWF.</figcaption>
+    </figure>
+    <ul id="b-reg"></ul>
+    <h3 id="mapas">Mapas por variable</h3>
     <figure>
       <div class="dl"><a id="m1-dl" download>⬇ Mapa del mes (PNG)</a><a id="m2-dl" download>⬇ Mapa de anomalía (PNG)</a></div>
       <div class="box">
-        <div class="maps"><img id="m1" class="crop"><img id="m2" class="crop"></div>
-        <div class="opt" data-tv role="group" aria-label="Variable de temperatura"></div>
+        <div class="maps"><img id="m1" width="918" height="1292"><img id="m2" width="918" height="1292"></div>
+        <div class="opt" data-tv role="group" aria-label="Variable"></div>
       </div>
       <figcaption id="m-cap"></figcaption>
     </figure>
-    <ul id="b-reg"></ul>
     <h3 id="tabla">Resumen por región</h3>
     <div class="dl"><a id="s-csv" download>⬇ Resumen (CSV)</a><a id="k-csv" download>⬇ Ranking (CSV)</a></div>
     <div class="tw" tabindex="0" role="region" aria-labelledby="tabla"><table id="tbl"></table></div>
@@ -131,42 +137,47 @@ td{border-bottom:1px solid var(--line);padding:8px 10px;white-space:nowrap}
 </main>
 
 <footer class="ft"><div class="w">
-  <p>Datos: <a href="https://cds.climate.copernicus.eu">ERA5-Land (C3S/ECMWF)</a> · <a href="https://www.chc.ucsb.edu/data/chirps">CHIRPS v2.0 (UCSB-CHG)</a>. Procesamiento: Google Earth Engine.</p>
+  <p>Datos: <a href="https://cds.climate.copernicus.eu">ERA5-Land (C3S/ECMWF)</a> · <a href="https://www.chc.ucsb.edu/data/chirps3">CHIRPS v3 (UCSB-CHC)</a>. Regiones naturales: IDEAM. Procesamiento: Google Earth Engine.</p>
   <p>Boletín independiente, con un formato inspirado en los <a href="https://climate.copernicus.eu/climate-bulletins">Climate Bulletins de Copernicus C3S</a>. No es un producto de Copernicus ni de ECMWF.</p>
 </div></footer>
 
 <script>
 const MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const RL={Colombia:'Colombia',Caribe:'Caribe',Andina:'Andina',Pacifica:'Pacífica',Orinoquia:'Orinoquía',Amazonia:'Amazonía'};
-const TV={tmean:{short:'T media',btn:'Media',label:'Temperatura media'},
-  tmax_mean:{short:'Tmax',btn:'Máxima',label:'Temperatura máxima media'},
-  tmin_mean:{short:'Tmin',btn:'Mínima',label:'Temperatura mínima media'}};
-const COMUN=`<p><b>Periodo de referencia.</b> Las anomalías se calculan frente a la climatología 1991–2020 del mismo mes. Los rankings comparan cada mes con el mismo mes de todos los años desde 1991 y se cuentan desde el extremo más cercano.</p>
-<p><b>Regiones.</b> Las regiones naturales se aproximan agrupando departamentos completos.</p>
+const COMUN=`<p><b>Periodo de referencia.</b> Las anomalías se calculan frente a la climatología 1991–2020 del mismo mes. Los rankings comparan cada mes con el mismo mes de todos los años desde 1984 y se cuentan desde el extremo más cercano.</p>
+<p><b>Regiones.</b> Se usan los límites de las regiones naturales del IDEAM, que no siguen los departamentos. El promedio nacional es el de las cinco regiones continentales, ponderado por área; no incluye San Andrés, Providencia y Santa Catalina.</p>
 <p>El boletín describe los patrones observados en los datos; no les atribuye causas.</p>`;
-// Todo lo que distingue a una variable de la otra.
+const ERA={src:'ERA5-Land',cred:'C3S/ECMWF'};
+const T={...ERA,g:'t',unit:'°C',dec:2,vdec:1,val:'T mes (°C)',an:'Anomalía media (°C)',ran:'Anomalía',y:'anomaly',hi:'#e5534f',lo:'#5a9fd0',
+  thr:0.1,sig:['cálida','fría'],col:'Temperatura (°C)',ancol:'Anomalía (°C)',area:[['% área >+1°C','Área > +1°C'],['% área <−1°C','Área < −1°C']]};
+const H={...ERA,g:'h',unit:' pp',dec:1,vdec:1,val:'Valor (%)',an:'Anomalía media (pp)',ran:'Anomalía',y:'anomaly',lo:'#b9812f',
+  thr:1,sig:['húmeda','seca'],ancol:'Anomalía (pp)',area:[['% área >+5 pp','Área > +5 pp'],['% área <−5 pp','Área < −5 pp']]};
+// Series que se pueden elegir. tag: valor de la columna Variable en los CSV.
+const SER={
+  tmean:{...T,tag:'T media',btn:'Media',label:'Temperatura media del aire'},
+  tmax_mean:{...T,tag:'Tmax',btn:'Máxima',label:'Temperatura máxima media del aire'},
+  tmin_mean:{...T,tag:'Tmin',btn:'Mínima',label:'Temperatura mínima media del aire'},
+  precip:{g:'p',src:'CHIRPS v3',cred:'UCSB-CHC',tag:'Precipitación',btn:'Precipitación',label:'Precipitación',unit:'%',dec:1,vdec:0,
+    val:'Precip. media (mm)',an:'Anom. media (%)',ran:'Anomalía_%',y:'anomaly_pct',hi:'#4a90c2',lo:'#b9812f',thr:5,sig:['húmeda','seca'],
+    col:'Precipitación (mm)',ancol:'Anomalía (%)',area:[['% área >+30%','Área > +30%'],['% área <−30%','Área < −30%']]},
+  rh:{...H,tag:'Humedad relativa',btn:'Humedad relativa',label:'Humedad relativa del aire',hi:'#8b82bd',col:'Humedad relativa (%)'},
+  sm:{...H,tag:'Humedad del suelo',btn:'Humedad del suelo',label:'Humedad del suelo',hi:'#2f8f84',col:'Humedad del suelo (%)'}};
+const mapFiles=(k,ym)=>k==='precip'?[`p_total_${ym}`,`p_anom_pct_${ym}`]:[`${SER[k].g}_${k}_current_${ym}`,`${SER[k].g}_${k}_anom_${ym}`];
+// Páginas. series[0] es la principal: de ella salen los destacados regionales.
 const CFG={
-  t:{slug:'temperatura',nav:'Temperatura del aire',title:'Temperatura del aire en superficie',
-    unit:'°C',dec:2,vdec:1,vunit:'°C',val:'T mes (°C)',an:'Anomalía media (°C)',ranOn:'Anomalía',y:'anomaly',
-    hi:'#e5534f',lo:'#5a9fd0',thr:0.1,sig:['cálida','fría'],trend:'temperatura',
-    area:[['% área >+1°C','Área > +1°C'],['% área <−1°C','Área < −1°C']],col:'Temperatura (°C)',ancol:'Anomalía (°C)',
-    src:'ERA5-Land',cred:'C3S/ECMWF',
-    maps:(ym)=>[`t_${S.tv}_current_${ym}`,`t_${S.tv}_anom_${ym}`],
+  t:{slug:'temperatura',nav:'Temperatura del aire',title:'Temperatura del aire en superficie',groups:['t'],series:['tmean','tmax_mean','tmin_mean'],
     intro:'Este resumen muestra la temperatura del aire a 2 m en Colombia y sus regiones naturales. Los valores provienen de ERA5-Land, un reanálisis que combina modelo y observaciones, y no equivalen a la medición de una estación. La resolución (~11 km) suaviza los contrastes entre valles y montañas. Para información local, consulte al IDEAM.',
     about:'<p><b>Temperatura.</b> ERA5-Land (ECMWF), agregado diario, ~11 km. La media, la máxima y la mínima son promedios mensuales de los valores diarios.</p>'},
-  p:{slug:'precipitacion',nav:'Precipitación',title:'Precipitación',
-    unit:'%',dec:1,vdec:0,vunit:' mm',val:'Precip. media (mm)',an:'Anom. media (%)',ranOn:'Anomalía_%',y:'anomaly_pct',
-    hi:'#4a90c2',lo:'#b9812f',thr:5,sig:['húmeda','seca'],trend:'precipitación',
-    area:[['% área >+30%','Área > +30%'],['% área <−30%','Área < −30%']],col:'Precipitación (mm)',ancol:'Anomalía (%)',
-    src:'CHIRPS v2.0',cred:'UCSB-CHG',
-    maps:(ym)=>[`p_total_${ym}`,`p_anom_pct_${ym}`],
-    intro:'Este resumen muestra la precipitación mensual en Colombia y sus regiones naturales. La lluvia es más difícil de estimar que la temperatura: CHIRPS combina satélite y estaciones, y puede subestimar los extremos donde hay pocas estaciones. Las anomalías porcentuales deben leerse con cautela donde normalmente llueve poco. Para información local, consulte al IDEAM.',
-    about:`<p><b>Precipitación.</b> CHIRPS v2.0 (UCSB-CHG), ~5 km. La anomalía regional compara promedios espaciales: 100 × (P − climatología) / climatología. El promedio móvil de 12 meses es la anomalía acumulada dividida por la climatología acumulada del mismo periodo.</p>
-<p>Existe una versión más reciente, CHIRPS v3; este boletín todavía no la usa.</p>`}
+  p:{slug:'precipitacion',nav:'Precipitación y humedad',title:'Precipitación, humedad relativa y humedad del suelo',groups:['p','h'],series:['precip','rh','sm'],
+    intro:'Este resumen muestra la precipitación, la humedad relativa del aire y la humedad del suelo en Colombia y sus regiones naturales. Estas variables son más difíciles de estimar que la temperatura: CHIRPS combina satélite y estaciones, y puede subestimar los extremos donde hay pocas estaciones; la humedad proviene de ERA5-Land, un reanálisis, y la del suelo debe leerse de forma más cualitativa que cuantitativa. Las anomalías porcentuales de lluvia piden cautela donde normalmente llueve poco. Para información local, consulte al IDEAM.',
+    about:`<p><b>Precipitación.</b> CHIRPS v3 (UCSB-CHC), ~5 km. La anomalía regional compara promedios espaciales: 100 × (P − climatología) / climatología. El promedio móvil de 12 meses es la anomalía acumulada dividida por la climatología acumulada del mismo periodo.</p>
+<p><b>Humedad relativa.</b> ERA5-Land, ~11 km. Se calcula cada día con la temperatura y el punto de rocío medios (fórmula de Magnus) y se promedia en el mes.</p>
+<p><b>Humedad del suelo.</b> ERA5-Land, ~11 km: porcentaje de agua en el volumen de los primeros 7 cm. Las anomalías de humedad son diferencias en puntos porcentuales (pp).</p>`}
 };
 const $=id=>document.getElementById(id);
-const S={v:'t',y:0,m:0,tv:'tmean',reg:'Colombia',view:'month'};
+const S={v:'t',y:0,m:0,ser:{t:'tmean',p:'precip'},reg:'Colombia',view:'month'};
 let months=[],D=null;
+const cur=()=>SER[S.ser[S.v]];
 
 // ── Formato ──
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1),low=s=>s.charAt(0).toLowerCase()+s.slice(1);
@@ -194,14 +205,16 @@ const md=p=>get(p,t=>Object.fromEntries(t.split(/^### /m).slice(1).map(b=>{
 
 let loadId=0;
 async function load(){
-  const id=++loadId,{v,y,m}=S,ym=ymOf(y,m),f=n=>`data/${v}_${n}`;
+  const id=++loadId,{v,y,m}=S,ym=ymOf(y,m),gs=CFG[v].groups;
+  // Los CSV de precipitación no llevan la columna Variable.
+  const all4=n=>Promise.all(gs.map(g=>csv(`data/${g}_${n}.csv`).then(a=>g==='p'?a.map(r=>({Variable:'Precipitación',...r})):a))).then(a=>a.flat());
   nav();
   try{
-    const [trend,all,sum,rank,txt]=await Promise.all([csv(f(`trend_${ym}.csv`)),csv(f(`allmonths_${y}.csv`)),
-      csv(f(`resumen_${ym}.csv`)),csv(f(`ranking_${ym}.csv`)),md(f(`narrativa_${ym}.md`))]);
+    const [trend,all,sum,rank,...txts]=await Promise.all([all4(`trend_${ym}`),all4(`allmonths_${y}`),all4(`resumen_${ym}`),
+      all4(`ranking_${ym}`),...gs.map(g=>md(`data/${g}_narrativa_${ym}.md`))]);
     if(id!==loadId)return; // ya se eligió otra cosa
     // El archivo de todos los meses es anual: solo cuenta hasta el mes elegido.
-    D={trend,sum,rank,txt,all:all.filter(r=>r.year<y||(r.year===y&&r.month<=m))};
+    D={trend,sum,rank,txt:Object.assign({},...txts),all:all.filter(r=>r.year<y||(r.year===y&&r.month<=m))};
     $('msg').hidden=true;$('art').hidden=false;render();
   }catch(e){
     if(id!==loadId)return;
@@ -237,11 +250,12 @@ const jump=id=>$(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motio
 
 // ── Texto ──
 // Promedio móvil de 12 meses frente al de un año antes. Por debajo de thr se considera cerca de lo normal.
-function trendText(rows,c){
+function trendText(k){
+  const c=SER[k],rows=D.all.filter(r=>r.region==='Colombia'&&r.variable===k);
   const at=y=>{const r=rows.find(x=>x.year===y&&x.month===S.m);return r&&ok(r.rolling_12)?r.rolling_12:null;};
   const now=at(S.y),prev=at(S.y-1),{thr,dec:d,unit}=c,[hi,lo]=c.sig;if(now===null)return[];
   const sg=v=>Math.abs(v)<thr?0:Math.sign(v),sig=v=>v>0?hi:lo,a=sg(now),b=prev===null?0:sg(prev);
-  const out=[`El promedio móvil de 12 meses de ${c.trend} está **${a?(now>0?'por encima':'por debajo')+' de lo normal':'cerca de lo normal'}** (${G(now,d)}${unit}).`];
+  const out=[`El promedio móvil de 12 meses de ${low(c.label)} está **${a?(now>0?'por encima':'por debajo')+' de lo normal':'cerca de lo normal'}** (${G(now,d)}${unit}).`];
   if(prev!==null){
     let t;
     if(Math.abs(now-prev)<thr)t='El patrón se mantiene similar';
@@ -256,9 +270,9 @@ function trendText(rows,c){
 }
 // Solo regiones entre las 3 posiciones más altas o más bajas de su serie.
 function notables(c){
-  const out=D.rank.filter(r=>r['Región']!=='Colombia'&&(S.v==='p'||r.Variable==='T media')).filter(r=>{
+  const out=D.rank.filter(r=>r['Región']!=='Colombia'&&r.Variable===c.tag).filter(r=>{
     const [k,n]=r.Rank.split('/').map(Number);return k<=3||n-k+1<=3;
-  }).map(r=>`**${RL[r['Región']]||r['Región']}** tuvo ${/^el /.test(r.Frase)?r.Frase.replace('el ',`el ${MN[S.m-1]} `):`el ${r.Frase.replace(' más ',` ${MN[S.m-1]} más `).replace('3.º','3.er')}`} (${G(r[c.ranOn],c.dec)}${c.unit}).`);
+  }).map(r=>`**${RL[r['Región']]||r['Región']}** tuvo ${/^el /.test(r.Frase)?r.Frase.replace('el ',`el ${MN[S.m-1]} `):`el ${r.Frase.replace(' más ',` ${MN[S.m-1]} más `).replace('3.º','3.er')}`} (${G(r[c.ran],c.dec)}${c.unit}).`);
   return out.length?out:['Ninguna región quedó entre las tres posiciones más altas o más bajas de su serie.'];
 }
 
@@ -267,43 +281,48 @@ function render(){
   document.title=`${c.title} en Colombia — ${mes}`;
   $('h1').textContent=`${c.title} en Colombia — ${mes}`;
   $('hl-h').textContent=`Aspectos destacados de ${mes}`;
-  const col=D.all.filter(r=>r.region==='Colombia'&&(S.v==='p'||r.variable==='tmean')),tt=trendText(col,c);
-  const nac=D.txt['Promedio nacional']||[],reg=D.txt['Panorama regional']||[];
-  $('hl').innerHTML=`<h3>Colombia</h3><ul>${lis(nac.slice(0,1))}</ul><h3>Regiones</h3><ul>${lis(notables(c))}</ul>`+
-    (tt.length?`<h3>Últimos 12 meses</h3><ul>${lis([tt.join(' ')])}</ul>`:'');
+  const main=SER[c.series[0]],hum=S.v==='p',tt=hum?c.series.map(k=>trendText(k).join(' ')):trendText('tmean');
+  const X=k=>D.txt[k]||[],rh=X('Humedad relativa'),sm=X('Humedad del suelo');
+  const nac=[...X('Promedio nacional'),...rh.slice(0,1),...sm.slice(0,1)];
+  const reg=hum?[...X('Panorama regional').map(x=>`Precipitación: ${low(x)}`),...rh.slice(1).map(x=>`Humedad relativa: ${low(x)}`),...sm.slice(1).map(x=>`Humedad del suelo: ${low(x)}`)]:X('Panorama regional');
+  $('hl').innerHTML=`<h3>Colombia</h3><ul>${lis([...X('Promedio nacional').slice(0,1),...rh.slice(0,1),...sm.slice(0,1)])}</ul><h3>Regiones${hum?' (precipitación)':''}</h3><ul>${lis(notables(main))}</ul>`+
+    (tt.length?`<h3>Últimos 12 meses</h3><ul>${lis([hum?tt[0]:tt.join(' ')])}</ul>`:'');
+  $('s-tres').hidden=!hum;$('b-tres').innerHTML=lis(X('Últimos 3 meses'));
+  $('f-panel').hidden=!hum;
+  if(hum){$('pn').src=$('pn-dl').href=`img/panel_${ym}.png`;$('pn').alt=`Cuatro mapas de Colombia con las anomalías de precipitación, humedad relativa, humedad del suelo y temperatura, ${mes}`;}
   const s=(S.m%12)+1,range=`${MN[s-1]} de ${S.m===12?S.y:S.y-1} a ${mes}`;
   $('mes').textContent=$('mes2').textContent=cap(mes);
   $('doce').textContent=`Los últimos 12 meses – ${range}`;
   $('p-doce').textContent='Promediar 12 meses suaviza las variaciones de corto plazo y deja ver si el patrón está cambiando. La opción «Promedio de 12 meses» de la gráfica muestra la serie completa.';
   $('b-nac').innerHTML=lis(nac);$('b-reg').innerHTML=lis(reg);$('b-doce').innerHTML=lis(tt);
   const li=([i,t,sub])=>`<li><a href="#${i}">${t}</a>${sub?`<ul>${sub.map(li).join('')}</ul>`:''}</li>`;
-  $('toc').innerHTML=[['nacional','Promedio nacional',[['mes',cap(mes)],['doce',`Los últimos 12 meses – ${range}`]]],
-    ['regional','Panorama regional',[['mes2',cap(mes)],['tabla','Resumen por región']]],['datos','Sobre los datos y el análisis']].map(li).join('');
+  $('toc').innerHTML=[['nacional','Promedio nacional',[['mes',cap(mes)],...(hum?[['tres','Los últimos 3 meses']]:[]),['doce',`Los últimos 12 meses – ${range}`]]],
+    ['regional','Panorama regional',[['mes2',cap(mes)],['mapas','Mapas por variable'],['tabla','Resumen por región']]],['datos','Sobre los datos y el análisis']].map(li).join('');
   $('toc').querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();jump(a.getAttribute('href').slice(1));});
   $('intro').textContent=c.intro;$('about').innerHTML=c.about+COMUN;
   const o=S.v==='t'?'p':'t';
   $('rel').textContent=`${CFG[o].title} — ${mes}`;$('rel').href=`#${CFG[o].slug}/${S.y}-${String(S.m).padStart(2,'0')}`;
   $('rel').onclick=()=>scrollTo(0,0);
-  $('s-csv').href=`data/${S.v}_resumen_${ym}.csv`;$('k-csv').href=`data/${S.v}_ranking_${ym}.csv`;
   renderVar();
 }
 // Lo que depende de las opciones de las figuras.
 function renderVar(){
-  document.querySelectorAll('[data-tv]').forEach(el=>{el.hidden=S.v!=='t';el.style.display=S.v==='t'?'':'none';
-    buttons(el,Object.entries(TV).map(([k,x])=>[k,x.btn]),S.tv,tv=>{S.tv=tv;renderVar();});el.prepend('Temperatura:');});
+  const {g}=cur(),ym=ymOf(S.y,S.m);
+  document.querySelectorAll('[data-tv]').forEach(el=>{
+    buttons(el,CFG[S.v].series.map(k=>[k,SER[k].btn]),S.ser[S.v],k=>{S.ser[S.v]=k;renderVar();});el.prepend(S.v==='t'?'Temperatura:':'Variable:');});
+  $('s-csv').href=`data/${g}_resumen_${ym}.csv`;$('k-csv').href=`data/${g}_ranking_${ym}.csv`;
   renderMaps();renderTable();renderChart();
 }
 function renderMaps(){
-  const c=CFG[S.v],mes=mesDe(),name=S.v==='t'?TV[S.tv].label+' del aire':'Precipitación acumulada';
-  c.maps(ymOf(S.y,S.m)).forEach((f,i)=>{const im=$(`m${i+1}`);im.src=$(`m${i+1}-dl`).href=`img/${f}.png`;
+  const c=cur(),mes=mesDe(),name=c.label;
+  mapFiles(S.ser[S.v],ymOf(S.y,S.m)).forEach((f,i)=>{const im=$(`m${i+1}`);im.src=$(`m${i+1}-dl`).href=`img/${f}.png`;
     im.alt=i?`Mapa de Colombia: anomalía de ${low(name)}, ${mes}`:`Mapa de Colombia: ${low(name)}, ${mes}`;});
-  $('m-cap').textContent=`${name} de ${mes} (primer mapa) y su anomalía frente al promedio 1991–2020 para ${MN[S.m-1]} (segundo mapa). `+
-    (S.v==='t'?'En el mapa de anomalía, el azul más claro corresponde a valores entre −0.25 y +0.25°C, es decir, cercanos a lo normal. ':'')+`Fuente: ${c.src}. Crédito: ${c.cred}.`;
+  $('m-cap').textContent=`${name} de ${mes} (primer mapa) y su anomalía frente al promedio 1991–2020 para ${MN[S.m-1]} (segundo mapa). En gris, zonas sin dato. Fuente: ${c.src}. Crédito: ${c.cred}.`;
 }
 function renderTable(){
-  const c=CFG[S.v],one=r=>S.v==='p'||r.Variable===TV[S.tv].short;
+  const c=cur(),one=r=>r.Variable===c.tag;
   const rk=Object.fromEntries(D.rank.filter(one).map(r=>[r['Región'],r]));
-  $('tbl').innerHTML=`<caption>${S.v==='t'?TV[S.tv].label:'Precipitación'} de ${mesDe()} frente a 1991–2020. «Área» es el porcentaje de la región que supera cada umbral de anomalía.</caption>
+  $('tbl').innerHTML=`<caption>${c.label} de ${mesDe()} frente a 1991–2020. «Área» es el porcentaje de la región que supera cada umbral de anomalía.</caption>
   <thead><tr><th scope="col">Región</th><th scope="col" class="n">${c.col}</th><th scope="col" class="n">${c.ancol}</th><th scope="col">Ranking</th><th scope="col">Máximo de la serie</th>${c.area.map(a=>`<th scope="col" class="n">${a[1].replace('<','&lt;')}</th>`).join('')}</tr></thead><tbody>`+
   D.sum.filter(one).map(r=>{const k=rk[r['Región']]||{};
     return `<tr><td>${RL[r['Región']]||r['Región']}</td><td class="n">${F(r[c.val],c.vdec)}</td><td class="n">${G(r[c.an],c.dec)}</td><td>${cap(k.Frase||'–')}</td><td>${k['Récord']||'–'}</td>${c.area.map(a=>`<td class="n">${F(r[a[0]],0)}%</td>`).join('')}</tr>`;}).join('')+'</tbody>';
@@ -311,7 +330,7 @@ function renderTable(){
 
 // ── Gráfica ──
 function renderChart(){
-  const c=CFG[S.v],el=$('chart'),reg=RL[S.reg],vk=S.v==='t'?S.tv:'precip',what=S.v==='t'?low(TV[S.tv].label):'precipitación';
+  const c=cur(),el=$('chart'),reg=RL[S.reg],vk=S.ser[S.v],what=low(c.label);
   buttons($('o-view'),[['month',cap(MN[S.m-1])],['all','Todos los meses'],['r12','Promedio de 12 meses']],S.view,k=>{S.view=k;renderChart();});
   $('o-view').prepend('Elija una opción:');
   const pick=a=>a.filter(r=>r.variable===vk&&r.region===S.reg);
@@ -331,15 +350,15 @@ function renderChart(){
   }
   const y0=S.view==='month'?x[0]:String(x[0]).slice(0,4),font="'Roboto Condensed',Arial,sans-serif",small=el.clientWidth<560;
   Plotly.react(el,data,{
-    title:{text:`<b>${small?title.replace(' • ','<br>'):title}</b><br><span style="font-size:${small?11:14}px;color:#6b7280">Datos: ${c.src} • Referencia: 1991–2020 • Crédito: ${c.cred}</span>`,font:{family:font,size:small?16:21,color:'#34456b'},x:.5,y:.95,yanchor:'top'},
+    title:{text:`<b>${small?title.replace(' • ','<br>').replace(' del aire',''):title}</b><br><span style="font-size:${small?11:14}px;color:#6b7280">Datos: ${c.src} • Referencia: 1991–2020 • Crédito: ${c.cred}</span>`,font:{family:font,size:small?16:21,color:'#34456b'},x:.5,y:.95,yanchor:'top'},
     font:{family:font,size:14,color:'#333c4e'},separators:'.',showlegend:false,bargap:.25,hovermode:'closest',
     margin:{l:58,r:14,t:small?92:80,b:36},plot_bgcolor:'#fff',paper_bgcolor:'#fff',
     xaxis:{showgrid:false,zeroline:false,...(S.view==='month'?{dtick:small?10:5}:{type:'date'})},
     yaxis:{gridcolor:'#e3e6ea',zerolinecolor:'#b9bfc8',zerolinewidth:1,ticksuffix:c.unit,showticksuffix:'last'}
   },{responsive:true,displayModeBar:false});
   $('c-cap').textContent=`${lead} en ${S.reg==='Colombia'?'Colombia':'la región '+reg} frente a 1991–2020, de ${y0} a ${mesDe()}. Fuente: ${c.src}. Crédito: ${c.cred}.`;
-  $('c-csv').href=S.view==='month'?`data/${S.v}_trend_${ymOf(S.y,S.m)}.csv`:`data/${S.v}_allmonths_${S.y}.csv`;
-  $('c-png').onclick=()=>Plotly.downloadImage(el,{format:'png',width:1100,height:600,scale:2,filename:`${CFG[S.v].slug}_${S.view}_${S.reg.toLowerCase()}_${ymOf(S.y,S.m)}`});
+  $('c-csv').href=S.view==='month'?`data/${c.g}_trend_${ymOf(S.y,S.m)}.csv`:`data/${c.g}_allmonths_${S.y}.csv`;
+  $('c-png').onclick=()=>Plotly.downloadImage(el,{format:'png',width:1100,height:600,scale:2,filename:`${vk}_${S.view}_${S.reg.toLowerCase()}_${ymOf(S.y,S.m)}`});
 }
 
 $('reg').innerHTML=Object.entries(RL).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');

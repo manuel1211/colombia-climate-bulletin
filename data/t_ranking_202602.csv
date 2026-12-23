@@ -1,0 +1,19 @@
+Variable,Región,Valor,Anomalía,Rank,Percentil,Récord,Frase
+T media,Colombia,23.9397,-0.3336,27/43,p40,25.6°C (2007),17.º más frío de 43
+T media,Caribe,25.3652,-1.3296,39/43,p12,28.2°C (2016),5.º más frío de 43
+T media,Andina,18.6508,-0.5806,29/43,p35,20.7°C (2016),15.º más frío de 43
+T media,Pacifica,24.7802,-0.3015,27/43,p40,26.5°C (2024),17.º más frío de 43
+T media,Orinoquia,27.1368,-0.3615,26/43,p42,29.5°C (2007),18.º más frío de 43
+T media,Amazonia,25.7093,0.1711,14/43,p70,27.5°C (2007),14.º más cálido de 43
+Tmax,Colombia,28.1604,-0.5253,28/43,p37,30.9°C (2007),16.º más frío de 43
+Tmax,Caribe,28.9686,-2.5722,43/43,p2,33.5°C (2020),el más frío de 43
+Tmax,Andina,22.5026,-1.0517,34/43,p23,25.4°C (2020),10.º más frío de 43
+Tmax,Pacifica,27.9392,-0.5901,30/43,p33,30.2°C (2024),14.º más frío de 43
+Tmax,Orinoquia,31.8924,-0.2509,25/43,p44,35.0°C (2007),19.º más frío de 43
+Tmax,Amazonia,30.2255,0.337,12/43,p74,33.1°C (2007),12.º más cálido de 43
+Tmin,Colombia,20.9381,-0.0931,24/43,p47,22.3°C (2016),20.º más frío de 43
+Tmin,Caribe,22.834,-0.2169,25/43,p44,24.5°C (2016),19.º más frío de 43
+Tmin,Andina,15.9611,-0.0244,21/43,p53,17.4°C (2016),21.º más cálido de 43
+Tmin,Pacifica,22.8641,-0.0506,23/43,p49,24.3°C (2016),21.º más frío de 43
+Tmin,Orinoquia,23.2312,-0.3803,27/43,p40,24.9°C (2016),17.º más frío de 43
+Tmin,Amazonia,22.7307,0.062,19/43,p58,23.7°C (2024),19.º más cálido de 43
