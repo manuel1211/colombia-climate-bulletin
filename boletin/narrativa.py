@@ -1,4 +1,10 @@
-"""Texto automático del boletín. Describe los datos, sin atribuir causas."""
+"""Texto automático del boletín. Describe los datos, sin atribuir causas.
+
+Cada narrativa es un Markdown con tres apartados de viñetas ("### Promedio nacional",
+"### Panorama regional" y "### Rankings por región"); `index.html` los busca por ese título.
+"""
+
+import re
 
 from .calculo import REGIONES, posicion
 
@@ -8,20 +14,14 @@ NOMBRES = {"Pacifica": "Pacífica", "Orinoquia": "Orinoquía", "Amazonia": "Amaz
 
 
 def con_signo(valor, decimales):
-    """'+0.73', '-1.20' o '0.00'; un valor que redondea a cero no lleva signo."""
+    """'+0.73', '−1.20' o '0.00'; un valor que redondea a cero no lleva signo."""
     redondeado = round(valor, decimales)
-    return f"{redondeado:+.{decimales}f}" if redondeado else f"{0:.{decimales}f}"
+    texto = f"{redondeado:+.{decimales}f}" if redondeado else f"{0:.{decimales}f}"
+    return texto.replace("-", "−")
 
 
 def _unir(partes):
     return partes[0] if len(partes) == 1 else f"{', '.join(partes[:-1])} y {partes[-1]}"
-
-
-def _estado(valor, decimales, alto, bajo):
-    redondeado = round(valor, decimales)
-    if not redondeado:
-        return "cerca de lo normal"
-    return f"más {alto if redondeado > 0 else bajo} de lo normal"
 
 
 def frase_regiones(anomalias, decimales, unidad, positivas, negativas):
@@ -55,42 +55,57 @@ def frase_regiones(anomalias, decimales, unidad, positivas, negativas):
     return texto + "."
 
 
+def _frente_al_promedio(anomalia, decimales, unidad, mes):
+    redondeado = round(anomalia, decimales)
+    if not redondeado:
+        return f"igual al promedio 1991–2020 para {mes}"
+    lado = "por encima" if redondeado > 0 else "por debajo"
+    return f"**{abs(redondeado):.{decimales}f}{unidad} {lado}** del promedio 1991–2020 para {mes}"
+
+
 def _fue(frase):
     """'fue el 6.º más seco de 36', 'fue el más seco de 36' o 'fue el valor mediano de 43'."""
     return f"fue **{frase if frase.startswith('el ') else 'el ' + frase}**"
 
 
-def _posicion_nacional(rank_texto, year, primer_year, mes):
-    return f"A escala nacional, {mes} de {year} {_fue(rank_texto)} ({primer_year}–{year})."
+def _record(texto, adjetivo, mes, year):
+    """`texto` es la columna Récord: '262 mm (2012)'."""
+    valor, anio = re.fullmatch(r"(.+) \((\d{4})\)", texto).groups()
+    if int(anio) == year:
+        return f"Es el {mes} más {adjetivo} de la serie."
+    return f"El {mes} más {adjetivo} de la serie fue el de {anio}, con {valor}."
+
+
+def _documento(titulo, nacional, regional, rankings):
+    apartados = (("Promedio nacional", nacional), ("Panorama regional", regional),
+                 ("Rankings por región", rankings))
+    cuerpo = "\n\n".join(
+        f"### {nombre}\n\n" + "\n".join(f"- {v}" for v in vinetas) for nombre, vinetas in apartados
+    )
+    return f"## {titulo}\n\n{cuerpo}\n"
 
 
 def narrativa_precip(resumen, ranking, year, month, primer_year):
     mes = MESES[month - 1]
-    nac = ranking.set_index("Región").loc["Colombia"]
-    area = resumen.set_index("Región").loc["Colombia"]
     por_region = ranking.set_index("Región")
-    anomalias = por_region["Anomalía_%"][REGIONES].to_dict()
-    lineas = [
-        f"## Precipitación — {mes} {year}",
-        "",
-        f"En {mes} de {year}, la precipitación media nacional estimada con CHIRPS fue de "
-        f"**{nac['Valor']:.0f} mm**, con una anomalía de **{con_signo(nac['Anomalía_%'], 1)}%** respecto a "
-        f"1991–2020 ({_estado(nac['Anomalía_%'], 1, 'lluvioso', 'seco')}). "
-        f"El {area['% área >+30%']:.0f}% del territorio superó +30% de anomalía y el "
-        f"{area['% área <−30%']:.0f}% estuvo por debajo de −30%.",
-        "",
-        frase_regiones(anomalias, 1, "%", "excesos", "déficits"),
-        "",
-        _posicion_nacional(nac["Frase"], year, primer_year, mes),
-        "",
-        "### Rankings por región",
-        "",
-    ]
-    lineas += [
-        f"- **{NOMBRES.get(r, r)}**: {f['Frase']} — {f['Valor']:.0f} mm ({con_signo(f['Anomalía_%'], 1)}%)"
-        for r, f in por_region.iterrows()
-    ]
-    return "\n".join(lineas) + "\n"
+    nac = por_region.loc["Colombia"]
+    area = resumen.set_index("Región").loc["Colombia"]
+    return _documento(
+        f"Precipitación — {mes} de {year}",
+        [
+            f"{mes.capitalize()} de {year} {_fue(nac['Frase'])} ({primer_year}–{year}), con una precipitación "
+            f"media nacional de **{nac['Valor']:.0f} mm** según CHIRPS, "
+            f"{_frente_al_promedio(nac['Anomalía_%'], 1, '%', mes)}.",
+            _record(nac["Récord"], "lluvioso", mes, year),
+        ],
+        [
+            frase_regiones(por_region["Anomalía_%"][REGIONES].to_dict(), 1, "%", "excesos", "déficits"),
+            f"El {area['% área >+30%']:.0f}% del territorio superó +30% de anomalía y el "
+            f"{area['% área <−30%']:.0f}% estuvo por debajo de −30%.",
+        ],
+        [f"**{NOMBRES.get(r, r)}**: {f['Frase']} — {f['Valor']:.0f} mm ({con_signo(f['Anomalía_%'], 1)}%)"
+         for r, f in por_region.iterrows()],
+    )
 
 
 def narrativa_temp(resumen, ranking, year, month, primer_year):
@@ -98,7 +113,6 @@ def narrativa_temp(resumen, ranking, year, month, primer_year):
     por_region = ranking[ranking["Variable"] == "T media"].set_index("Región")
     nac = por_region.loc["Colombia"]
     area = resumen[resumen["Variable"] == "T media"].set_index("Región").loc["Colombia"]
-    anomalias = por_region["Anomalía"][REGIONES].to_dict()
 
     def extremo(variable):
         fila = ranking[(ranking["Variable"] == variable) & (ranking["Región"] == "Colombia")].iloc[0]
@@ -106,25 +120,22 @@ def narrativa_temp(resumen, ranking, year, month, primer_year):
         frase = posicion(rank, n, "alta", "baja", genero="a")
         return frase if frase.startswith("la ") else f"{'el' if 'mediano' in frase else 'la'} {frase}"
 
-    lineas = [
-        f"## Temperatura — {mes} {year}",
-        "",
-        f"En {mes} de {year}, la temperatura media nacional según el reanálisis ERA5-Land fue de "
-        f"**{nac['Valor']:.1f}°C**, con una anomalía de **{con_signo(nac['Anomalía'], 2)}°C** respecto a "
-        f"1991–2020 ({_estado(nac['Anomalía'], 2, 'cálido', 'frío')}). "
-        f"El {area['% área anom>0']:.0f}% del territorio tuvo anomalías positivas; el "
-        f"{area['% área >+1°C']:.0f}% superó +1°C y el {area['% área <−1°C']:.0f}% estuvo por debajo de −1°C.",
-        "",
-        frase_regiones(anomalias, 2, "°C", "anomalías cálidas", "anomalías frías"),
-        "",
-        f"{_posicion_nacional(nac['Frase'], year, primer_year, mes)} "
-        f"La Tmax media fue {extremo('Tmax')}, y la Tmin media, {extremo('Tmin')}.",
-        "",
-        "### Rankings por región (T media)",
-        "",
-    ]
-    lineas += [
-        f"- **{NOMBRES.get(r, r)}**: {f['Frase']} — {f['Valor']:.1f}°C ({con_signo(f['Anomalía'], 2)}°C)"
-        for r, f in por_region.iterrows()
-    ]
-    return "\n".join(lineas) + "\n"
+    return _documento(
+        f"Temperatura — {mes} de {year}",
+        [
+            f"{mes.capitalize()} de {year} {_fue(nac['Frase'])} ({primer_year}–{year}), con una temperatura "
+            f"media nacional de **{nac['Valor']:.1f}°C** según el reanálisis ERA5-Land, "
+            f"{_frente_al_promedio(nac['Anomalía'], 2, '°C', mes)}.",
+            _record(nac["Récord"], "cálido", mes, year),
+            f"La media de las máximas diarias (Tmax) fue {extremo('Tmax')}, y la de las mínimas (Tmin), "
+            f"{extremo('Tmin')}.",
+        ],
+        [
+            frase_regiones(por_region["Anomalía"][REGIONES].to_dict(), 2, "°C",
+                           "anomalías cálidas", "anomalías frías"),
+            f"El {area['% área anom>0']:.0f}% del territorio tuvo anomalías positivas; el "
+            f"{area['% área >+1°C']:.0f}% superó +1°C y el {area['% área <−1°C']:.0f}% estuvo por debajo de −1°C.",
+        ],
+        [f"**{NOMBRES.get(r, r)}**: {f['Frase']} — {f['Valor']:.1f}°C ({con_signo(f['Anomalía'], 2)}°C)"
+         for r, f in por_region.iterrows()],
+    )

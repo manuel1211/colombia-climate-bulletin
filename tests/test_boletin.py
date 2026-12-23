@@ -69,8 +69,8 @@ def test_regiones_todas_secas():
     t = frase(-14.4, -1.7, -24.7, -1.2, -12.7)
     assert "excesos" not in t
     assert "Todas las regiones tuvieron déficits" in t
-    assert "**Pacífica** (-24.7%) y **Caribe** (-14.4%)" in t
-    assert "la más débil, la de **Orinoquía** (-1.2%)" in t
+    assert "**Pacífica** (−24.7%) y **Caribe** (−14.4%)" in t
+    assert "la más débil, la de **Orinoquía** (−1.2%)" in t
 
 
 def test_regiones_todas_humedas():
@@ -82,7 +82,7 @@ def test_regiones_todas_humedas():
 
 def test_regiones_mezcla():
     t = frase(-19.8, -11.1, -23.5, 17.9, -9.9)
-    assert t.startswith("Hubo excesos en **Orinoquía** (+17.9%) y déficits en **Pacífica** (-23.5%), ")
+    assert t.startswith("Hubo excesos en **Orinoquía** (+17.9%) y déficits en **Pacífica** (−23.5%), ")
 
 
 def test_regiones_cerca_de_lo_normal():
@@ -91,7 +91,7 @@ def test_regiones_cerca_de_lo_normal():
 
 
 def test_con_signo():
-    assert [narrativa.con_signo(v, 2) for v in (0.734, -1.2, 0.001, -0.001)] == ["+0.73", "-1.20", "0.00", "0.00"]
+    assert [narrativa.con_signo(v, 2) for v in (0.734, -1.2, 0.001, -0.001)] == ["+0.73", "−1.20", "0.00", "0.00"]
 
 
 @pytest.fixture
@@ -119,3 +119,15 @@ def test_mes_incompleto_no_se_publica(copia, capsys):
     regenerar.regenerar(copia)
     assert json.loads((copia / "data" / "index.json").read_text()) == {"meses": [{"year": 2026, "month": 3}]}
     assert "img/p_total_202604.png" in capsys.readouterr().err
+
+
+def test_narrativa_nacional():
+    rank = calculo.ranking_precip(trend("202603"), 2026)
+    texto = narrativa.narrativa_precip(regenerar.leer(DATOS / "p_resumen_202603.csv"), rank, 2026, 3, 1991)
+    assert "Marzo de 2026 fue **el 6.º más seco de 36** (1991–2026)" in texto
+    assert "**11.4% por debajo** del promedio 1991–2020 para marzo" in texto
+    assert "El marzo más lluvioso de la serie fue el de 2012, con 262 mm." in texto
+
+
+def test_record_del_mes_en_curso():
+    assert narrativa._record("30.1°C (2026)", "cálido", "mayo", 2026) == "Es el mayo más cálido de la serie."
