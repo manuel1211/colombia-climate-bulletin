@@ -13,3 +13,7 @@
 
 - Todas las regiones tuvieron excesos: las anomalías más marcadas fueron las de **Caribe** (+514.5%) y **Orinoquía** (+269.1%), y la más débil, la de **Pacífica** (+54.7%).
 - El 94% del territorio superó +30% de anomalía y el 0% estuvo por debajo de −30%.
+
+### Archipiélago
+
+- En San Andrés, Providencia y Santa Catalina, enero de 2026 fue **el 14.º más lluvioso de 43** (1984–2026), con **106 mm**, **21.3% por encima** del promedio 1991–2020 para enero.

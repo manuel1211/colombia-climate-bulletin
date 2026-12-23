@@ -14,3 +14,7 @@
 
 - Hubo excesos en **Orinoquía** (+10.1%) y déficits en **Pacífica** (−26.0%), **Andina** (−12.4%), **Caribe** (−10.7%) y **Amazonía** (−8.2%).
 - El 6% del territorio superó +30% de anomalía y el 11% estuvo por debajo de −30%.
+
+### Archipiélago
+
+- En San Andrés, Providencia y Santa Catalina, abril de 2026 fue **el 20.º más seco de 43** (1984–2026), con **14 mm**, **38.7% por debajo** del promedio 1991–2020 para abril.

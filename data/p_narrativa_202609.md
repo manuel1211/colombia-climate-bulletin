@@ -14,3 +14,7 @@
 
 - Todas las regiones tuvieron déficits: las anomalías más marcadas fueron las de **Caribe** (−30.0%) y **Andina** (−21.6%), y la más débil, la de **Pacífica** (−2.2%).
 - El 3% del territorio superó +30% de anomalía y el 31% estuvo por debajo de −30%.
+
+### Archipiélago
+
+- En San Andrés, Providencia y Santa Catalina, septiembre de 2026 fue **el 20.º más seco de 43** (1984–2026), con **185 mm**, **13.5% por debajo** del promedio 1991–2020 para septiembre.

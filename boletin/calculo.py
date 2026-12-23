@@ -4,7 +4,8 @@ import pandas as pd
 
 REF = (1991, 2020)
 REGIONES = ["Caribe", "Andina", "Pacifica", "Orinoquia", "Amazonia"]
-AMBITOS = ["Colombia", *REGIONES]
+ARCHIPIELAGO = "San Andres"  # unidad aparte: no entra en el promedio nacional
+AMBITOS = ["Colombia", *REGIONES, ARCHIPIELAGO]
 
 # grupo: prefijo de los archivos. umbral: anomalía que define las áreas extremas.
 VARIABLES = {

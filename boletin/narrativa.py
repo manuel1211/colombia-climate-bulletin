@@ -8,11 +8,12 @@ import re
 
 import pandas as pd
 
-from .calculo import REGIONES, VARIABLES, posicion
+from .calculo import ARCHIPIELAGO, REGIONES, VARIABLES, posicion
 
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
          "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 NOMBRES = {"Pacifica": "Pacífica", "Orinoquia": "Orinoquía", "Amazonia": "Amazonía"}
+NOMBRE_ARCHIPIELAGO = "San Andrés, Providencia y Santa Catalina"
 
 
 def con_signo(valor, decimales):
@@ -100,7 +101,7 @@ def narrativa_precip(resumen, ranking, tres_meses, year, month, primer_year):
     mes = MESES[month - 1]
     rk = _de(ranking, "precip")
     nac, area = rk.loc["Colombia"], resumen.set_index("Región").loc["Colombia"]
-    tri = tres_meses.set_index("Región")
+    tri, isla = tres_meses.set_index("Región"), rk.loc[ARCHIPIELAGO]
     return _documento(f"Precipitación — {mes} de {year}", {
         "Promedio nacional": [
             f"{mes.capitalize()} de {year} {_fue(nac['Frase'])} ({primer_year}–{year}), con una precipitación "
@@ -117,6 +118,10 @@ def narrativa_precip(resumen, ranking, tres_meses, year, month, primer_year):
             frase_regiones(rk["Anomalía_%"][REGIONES].to_dict(), 1, "%", "excesos", "déficits"),
             f"El {area['% área >+30%']:.0f}% del territorio superó +30% de anomalía y el "
             f"{area['% área <−30%']:.0f}% estuvo por debajo de −30%.",
+        ],
+        "Archipiélago": [
+            f"En {NOMBRE_ARCHIPIELAGO}, {mes} de {year} {_fue(isla['Frase'])} ({primer_year}–{year}), con "
+            f"**{isla['Valor']:.0f} mm**, {_frente_al_promedio(isla['Anomalía_%'], 1, '%', mes)}.",
         ],
     })
 

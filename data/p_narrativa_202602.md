@@ -14,3 +14,7 @@
 
 - Todas las regiones tuvieron excesos: las anomalías más marcadas fueron las de **Caribe** (+547.7%) y **Andina** (+90.1%), y la más débil, la de **Orinoquía** (+21.6%).
 - El 67% del territorio superó +30% de anomalía y el 2% estuvo por debajo de −30%.
+
+### Archipiélago
+
+- En San Andrés, Providencia y Santa Catalina, febrero de 2026 fue **el 21.º más seco de 43** (1984–2026), con **38 mm**, **12.6% por debajo** del promedio 1991–2020 para febrero.

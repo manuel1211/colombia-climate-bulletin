@@ -6,7 +6,7 @@ import pandas as pd
 from rasterio.features import rasterize
 from rasterio.transform import Affine
 
-from .calculo import REF, REGIONES
+from .calculo import AMBITOS, REF, REGIONES
 from .extraccion import FUENTES
 
 SUBPIXEL = 10  # cada celda se divide en 10 x 10 para estimar qué fracción cae en la región
@@ -14,10 +14,11 @@ SUBPIXEL = 10  # cada celda se divide en 10 x 10 para estimar qué fracción cae
 
 def leer_regiones(ruta):
     gdf = gpd.read_file(ruta).set_index("region")
-    faltan = set(REGIONES) - set(gdf.index)
+    unidades = AMBITOS[1:]
+    faltan = set(unidades) - set(gdf.index)
     if faltan:
         raise SystemExit(f"{ruta} no tiene las regiones {', '.join(sorted(faltan))}.")
-    return gdf.loc[REGIONES, "geometry"]
+    return gdf.loc[unidades, "geometry"]
 
 
 class Campo:
@@ -64,7 +65,7 @@ def cargar(carpeta):
 
 def pesos_por_ambito(campo, regiones):
     pesos = {r: campo.pesos(g) for r, g in regiones.items()}
-    return {"Colombia": sum(pesos.values()), **pesos}
+    return {"Colombia": sum(pesos[r] for r in REGIONES), **pesos}
 
 
 def media(campo2d, pesos):
@@ -79,9 +80,11 @@ def area(condicion, campo2d, pesos):
 
 
 def series(campos, regiones):
-    """Tabla larga variable, year, month, region, value."""
+    """Tabla larga variable, year, month, region, value. Omite los ámbitos sin ninguna celda con dato."""
     filas = []
     for variable, campo in campos.items():
         for region, w in pesos_por_ambito(campo, regiones).items():
-            filas += [(variable, y, m, region, media(campo.datos[i], w)) for i, (y, m) in enumerate(campo.meses)]
+            valores = [media(campo2d, w) for campo2d in campo.datos]
+            if not np.isnan(valores).all():
+                filas += [(variable, y, m, region, v) for (y, m), v in zip(campo.meses, valores)]
     return pd.DataFrame(filas, columns=["variable", "year", "month", "region", "value"])

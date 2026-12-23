@@ -147,11 +147,24 @@ def test_media_y_area_ignoran_celdas_sin_dato():
 
 def test_regiones_naturales():
     g = campos.leer_regiones(publicar.RAIZ / "geo/regiones.geojson")
-    assert list(g.index) == calculo.REGIONES
+    assert list(g.index) == calculo.AMBITOS[1:]
     areas = g.set_crs(4326).to_crs("ESRI:102033").area / 1e6
     assert 1_120_000 < areas.sum() < 1_145_000
     # Límites naturales: la Pacífica es la franja costera, no cuatro departamentos (~131 000 km²).
     assert areas["Pacifica"] < 90_000
+    assert 40 < areas[calculo.ARCHIPIELAGO] < 60
+
+
+def test_archipielago_aparte_del_promedio_nacional():
+    geo = {r: box(i, 0, i + 1, 1) for i, r in enumerate(calculo.AMBITOS[1:])}
+    islas = calculo.REGIONES.index("Amazonia") + 1
+    datos = np.ones((1, 1, 6))
+    datos[0, 0, islas] = 100
+    con = campos.series({"precip": campos.Campo(datos, [(2026, 1)], (1, 0, -1, 1))}, geo).set_index("region")["value"]
+    assert con["Colombia"] == pytest.approx(1) and con[calculo.ARCHIPIELAGO] == pytest.approx(100)
+    datos[0, 0, islas] = np.nan
+    sin = campos.series({"tmean": campos.Campo(datos, [(2026, 1)], (1, 0, -1, 1))}, geo)
+    assert calculo.ARCHIPIELAGO not in set(sin["region"])
 
 
 def test_mes_incompleto_no_se_publica(tmp_path, capsys):
@@ -172,6 +185,7 @@ def test_datos_publicados_coherentes():
         rk = pd.read_csv(datos / f"p_ranking_{ym}.csv").set_index("Región")
         serie = pd.read_csv(datos / f"p_allmonths_{ym[:4]}.csv")
         mes = serie[(serie.year == int(ym[:4])) & (serie.month == int(ym[4:]))].set_index("region")
+        assert list(res.index) == list(rk.index) == calculo.AMBITOS
         for r in calculo.AMBITOS:
             assert res.loc[r, "Anom. media (%)"] == rk.loc[r, "Anomalía_%"] == mes.loc[r, "anomaly_pct"]
             assert res.loc[r, "Precip. media (mm)"] == rk.loc[r, "Valor"] == mes.loc[r, "value"]

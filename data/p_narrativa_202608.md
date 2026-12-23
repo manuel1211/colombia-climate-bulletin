@@ -14,3 +14,7 @@
 
 - Hubo excesos en **Pacífica** (+4.2%) y déficits en **Caribe** (−30.4%), **Andina** (−22.5%), **Amazonía** (−20.2%) y **Orinoquía** (−2.8%).
 - El 5% del territorio superó +30% de anomalía y el 35% estuvo por debajo de −30%.
+
+### Archipiélago
+
+- En San Andrés, Providencia y Santa Catalina, agosto de 2026 fue **el 7.º más seco de 43** (1984–2026), con **103 mm**, **44.1% por debajo** del promedio 1991–2020 para agosto.

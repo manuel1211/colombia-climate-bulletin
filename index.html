@@ -137,15 +137,16 @@ td{border-bottom:1px solid var(--line);padding:8px 10px;white-space:nowrap}
 </main>
 
 <footer class="ft"><div class="w">
-  <p>Datos: <a href="https://cds.climate.copernicus.eu">ERA5-Land (C3S/ECMWF)</a> · <a href="https://www.chc.ucsb.edu/data/chirps3">CHIRPS v3 (UCSB-CHC)</a>. Regiones naturales: IDEAM. Procesamiento: Google Earth Engine.</p>
+  <p>Datos: <a href="https://cds.climate.copernicus.eu">ERA5-Land (C3S/ECMWF)</a> · <a href="https://www.chc.ucsb.edu/data/chirps3">CHIRPS v3 (UCSB-CHC)</a>. Regiones naturales: IDEAM y Ministerio de Ambiente. Procesamiento: Google Earth Engine.</p>
   <p>Boletín independiente, con un formato inspirado en los <a href="https://climate.copernicus.eu/climate-bulletins">Climate Bulletins de Copernicus C3S</a>. No es un producto de Copernicus ni de ECMWF.</p>
 </div></footer>
 
 <script>
 const MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const RL={Colombia:'Colombia',Caribe:'Caribe',Andina:'Andina',Pacifica:'Pacífica',Orinoquia:'Orinoquía',Amazonia:'Amazonía'};
+const RL={Colombia:'Colombia',Caribe:'Caribe',Andina:'Andina',Pacifica:'Pacífica',Orinoquia:'Orinoquía',Amazonia:'Amazonía','San Andres':'Archipiélago de San Andrés'};
 const COMUN=`<p><b>Periodo de referencia.</b> Las anomalías se calculan frente a la climatología 1991–2020 del mismo mes. Los rankings comparan cada mes con el mismo mes de todos los años desde 1984 y se cuentan desde el extremo más cercano.</p>
-<p><b>Regiones.</b> Se usan los límites de las regiones naturales del IDEAM, que no siguen los departamentos. El promedio nacional es el de las cinco regiones continentales, ponderado por área; no incluye San Andrés, Providencia y Santa Catalina.</p>
+<p><b>Regiones.</b> Se usan los límites de las regiones naturales del IDEAM, que no siguen los departamentos. El promedio nacional es el de las cinco regiones continentales, ponderado por área.</p>
+<p><b>San Andrés, Providencia y Santa Catalina.</b> Se muestra aparte, solo con precipitación, y no entra en el promedio nacional. ERA5-Land no tiene celdas de tierra en las islas, así que no hay dato de temperatura ni de humedad. La lluvia se estima con unas pocas celdas de CHIRPS (~5 km), en islas de tamaño similar a una celda: es más incierta que en el continente. Límites de las islas: Ministerio de Ambiente.</p>
 <p>El boletín describe los patrones observados en los datos; no les atribuye causas.</p>`;
 const ERA={src:'ERA5-Land',cred:'C3S/ECMWF'};
 const T={...ERA,g:'t',unit:'°C',dec:2,vdec:1,val:'T mes (°C)',an:'Anomalía media (°C)',ran:'Anomalía',y:'anomaly',hi:'#e5534f',lo:'#5a9fd0',
@@ -272,7 +273,7 @@ function trendText(k){
 function notables(c){
   const out=D.rank.filter(r=>r['Región']!=='Colombia'&&r.Variable===c.tag).filter(r=>{
     const [k,n]=r.Rank.split('/').map(Number);return k<=3||n-k+1<=3;
-  }).map(r=>`**${RL[r['Región']]||r['Región']}** tuvo ${/^el /.test(r.Frase)?r.Frase.replace('el ',`el ${MN[S.m-1]} `):`el ${r.Frase.replace(' más ',` ${MN[S.m-1]} más `).replace('3.º','3.er')}`} (${G(r[c.ran],c.dec)}${c.unit}).`);
+  }).map(r=>`${r['Región']==='San Andres'?'El **archipiélago de San Andrés**':`**${RL[r['Región']]||r['Región']}**`} tuvo ${/^el /.test(r.Frase)?r.Frase.replace('el ',`el ${MN[S.m-1]} `):`el ${r.Frase.replace(' más ',` ${MN[S.m-1]} más `).replace('3.º','3.er')}`} (${G(r[c.ran],c.dec)}${c.unit}).`);
   return out.length?out:['Ninguna región quedó entre las tres posiciones más altas o más bajas de su serie.'];
 }
 
@@ -285,6 +286,7 @@ function render(){
   const X=k=>D.txt[k]||[],rh=X('Humedad relativa'),sm=X('Humedad del suelo');
   const nac=[...X('Promedio nacional'),...rh.slice(0,1),...sm.slice(0,1)];
   const reg=hum?[...X('Panorama regional').map(x=>`Precipitación: ${low(x)}`),...rh.slice(1).map(x=>`Humedad relativa: ${low(x)}`),...sm.slice(1).map(x=>`Humedad del suelo: ${low(x)}`)]:X('Panorama regional');
+  if(hum)reg.push(...X('Archipiélago'));
   $('hl').innerHTML=`<h3>Colombia</h3><ul>${lis([...X('Promedio nacional').slice(0,1),...rh.slice(0,1),...sm.slice(0,1)])}</ul><h3>Regiones${hum?' (precipitación)':''}</h3><ul>${lis(notables(main))}</ul>`+
     (tt.length?`<h3>Últimos 12 meses</h3><ul>${lis([hum?tt[0]:tt.join(' ')])}</ul>`:'');
   $('s-tres').hidden=!hum;$('b-tres').innerHTML=lis(X('Últimos 3 meses'));
@@ -325,11 +327,16 @@ function renderTable(){
   $('tbl').innerHTML=`<caption>${c.label} de ${mesDe()} frente a 1991–2020. «Área» es el porcentaje de la región que supera cada umbral de anomalía.</caption>
   <thead><tr><th scope="col">Región</th><th scope="col" class="n">${c.col}</th><th scope="col" class="n">${c.ancol}</th><th scope="col">Ranking</th><th scope="col">Máximo de la serie</th>${c.area.map(a=>`<th scope="col" class="n">${a[1].replace('<','&lt;')}</th>`).join('')}</tr></thead><tbody>`+
   D.sum.filter(one).map(r=>{const k=rk[r['Región']]||{};
-    return `<tr><td>${RL[r['Región']]||r['Región']}</td><td class="n">${F(r[c.val],c.vdec)}</td><td class="n">${G(r[c.an],c.dec)}</td><td>${cap(k.Frase||'–')}</td><td>${k['Récord']||'–'}</td>${c.area.map(a=>`<td class="n">${F(r[a[0]],0)}%</td>`).join('')}</tr>`;}).join('')+'</tbody>';
+    return `<tr><td>${RL[r['Región']]||r['Región']}</td><td class="n">${F(r[c.val],c.vdec)}</td><td class="n">${G(r[c.an],c.dec)}</td><td>${cap(k.Frase||'–')}</td><td>${k['Récord']||'–'}</td>${c.area.map(a=>`<td class="n">${F(r[a[0]],0)}%</td>`).join('')}</tr>`;}).join('')+
+  Object.keys(RL).filter(k=>!rk[k]).map(k=>`<tr><td>${RL[k]}</td><td colspan="${4+c.area.length}">Sin dato en ${c.src}</td></tr>`).join('')+'</tbody>';
 }
 
 // ── Gráfica ──
 function renderChart(){
+  // Solo se ofrecen los ámbitos que tienen datos de la variable.
+  const con=new Set(D.trend.filter(r=>r.variable===S.ser[S.v]).map(r=>r.region));
+  if(!con.has(S.reg))S.reg='Colombia';
+  [...$('reg').options].forEach(o=>{o.hidden=o.disabled=!con.has(o.value);});$('reg').value=S.reg;
   const c=cur(),el=$('chart'),reg=RL[S.reg],vk=S.ser[S.v],what=low(c.label);
   buttons($('o-view'),[['month',cap(MN[S.m-1])],['all','Todos los meses'],['r12','Promedio de 12 meses']],S.view,k=>{S.view=k;renderChart();});
   $('o-view').prepend('Elija una opción:');
@@ -356,9 +363,9 @@ function renderChart(){
     xaxis:{showgrid:false,zeroline:false,...(S.view==='month'?{dtick:small?10:5}:{type:'date'})},
     yaxis:{gridcolor:'#e3e6ea',zerolinecolor:'#b9bfc8',zerolinewidth:1,ticksuffix:c.unit,showticksuffix:'last'}
   },{responsive:true,displayModeBar:false});
-  $('c-cap').textContent=`${lead} en ${S.reg==='Colombia'?'Colombia':'la región '+reg} frente a 1991–2020, de ${y0} a ${mesDe()}. Fuente: ${c.src}. Crédito: ${c.cred}.`;
+  $('c-cap').textContent=`${lead} en ${S.reg==='Colombia'?'Colombia':S.reg==='San Andres'?'el archipiélago de San Andrés':'la región '+reg} frente a 1991–2020, de ${y0} a ${mesDe()}. Fuente: ${c.src}. Crédito: ${c.cred}.`;
   $('c-csv').href=S.view==='month'?`data/${c.g}_trend_${ymOf(S.y,S.m)}.csv`:`data/${c.g}_allmonths_${S.y}.csv`;
-  $('c-png').onclick=()=>Plotly.downloadImage(el,{format:'png',width:1100,height:600,scale:2,filename:`${vk}_${S.view}_${S.reg.toLowerCase()}_${ymOf(S.y,S.m)}`});
+  $('c-png').onclick=()=>Plotly.downloadImage(el,{format:'png',width:1100,height:600,scale:2,filename:`${vk}_${S.view}_${S.reg.toLowerCase().replace(' ','_')}_${ymOf(S.y,S.m)}`});
 }
 
 $('reg').innerHTML=Object.entries(RL).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');

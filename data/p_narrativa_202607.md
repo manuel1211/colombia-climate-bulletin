@@ -14,3 +14,7 @@
 
 - Hubo excesos en **Orinoquía** (+16.7%) y **Amazonía** (+3.0%) y déficits en **Caribe** (−24.3%), **Andina** (−18.0%) y **Pacífica** (−14.7%).
 - El 12% del territorio superó +30% de anomalía y el 19% estuvo por debajo de −30%.
+
+### Archipiélago
+
+- En San Andrés, Providencia y Santa Catalina, julio de 2026 fue **el 14.º más seco de 43** (1984–2026), con **143 mm**, **19.9% por debajo** del promedio 1991–2020 para julio.

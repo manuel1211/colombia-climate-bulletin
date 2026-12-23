@@ -14,3 +14,7 @@
 
 - Todas las regiones tuvieron déficits: las anomalías más marcadas fueron las de **Caribe** (−25.3%) y **Pacífica** (−19.7%), y la más débil, la de **Amazonía** (−2.9%).
 - El 6% del territorio superó +30% de anomalía y el 13% estuvo por debajo de −30%.
+
+### Archipiélago
+
+- En San Andrés, Providencia y Santa Catalina, junio de 2026 fue **el 3.º más seco de 43** (1984–2026), con **68 mm**, **61.7% por debajo** del promedio 1991–2020 para junio.

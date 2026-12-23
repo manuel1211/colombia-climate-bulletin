@@ -14,3 +14,7 @@
 
 - Todas las regiones tuvieron déficits: las anomalías más marcadas fueron las de **Caribe** (−48.5%) y **Andina** (−35.5%), y la más débil, la de **Pacífica** (−1.6%).
 - El 2% del territorio superó +30% de anomalía y el 41% estuvo por debajo de −30%.
+
+### Archipiélago
+
+- En San Andrés, Providencia y Santa Catalina, mayo de 2026 fue **el 3.º más seco de 43** (1984–2026), con **13 mm**, **91.3% por debajo** del promedio 1991–2020 para mayo.

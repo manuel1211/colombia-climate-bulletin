@@ -29,6 +29,7 @@ Para verlo en local: `python -m http.server 8000`. Pruebas: `python -m pytest`.
 - Climatología 1991–2020 por mes calendario; rankings desde 1984.
 - Promedios regionales ponderados por el área de cada celda dentro de la región, en la malla nativa.
 - Regiones naturales del IDEAM, no departamentos: ver [`geo/README.md`](geo/README.md).
+- San Andrés, Providencia y Santa Catalina va aparte y solo con precipitación: ERA5-Land no tiene datos allí.
 
 ## Código
 

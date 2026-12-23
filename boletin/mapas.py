@@ -16,12 +16,17 @@ from matplotlib.path import Path as Trazo
 from PIL import Image
 from shapely.geometry import box
 
+from .calculo import ARCHIPIELAGO
+
 for _f in (Path(__file__).parent / "fuentes").glob("*.ttf"):
     font_manager.fontManager.addfont(_f)
 plt.rcParams.update({"font.family": ["Roboto Condensed", "DejaVu Sans"], "text.color": "#333c4e"})
 
 AZUL, GRIS = "#34456b", "#7a808a"
 VENTANA = (-79.6, -4.6, -66.4, 12.9)
+# Recuadros ampliados de las islas: (nombre, centro lon, centro lat, borde izquierdo en el mapa principal).
+ISLAS = [("San Andrés", -81.715, 12.54, -79.35), ("Providencia", -81.375, 13.36, -77.45)]
+LADO_ISLA, LADO_RECUADRO, BASE_RECUADRO = 0.15, 1.7, 10.75  # grados
 _CAFE = ["#5c3205", "#8f5a14", "#b9812f", "#d4b06a", "#e9d6a5", "#f7eedb"]
 _LLUVIA = ["#e6f0f8", "#bcd7ec", "#8bbbdc", "#5597c8", "#2b6ba8", "#123f75"]
 _HR = ["#eeedf6", "#d3d1e8", "#b1acd3", "#8b82bd", "#6a51a3", "#3f1d7d"]
@@ -68,6 +73,8 @@ class Base:
     """Geometrías ya preparadas para dibujar."""
 
     def __init__(self, regiones, carpeta):
+        self.islas = _trazo(regiones[ARCHIPIELAGO])
+        regiones = regiones.drop(ARCHIPIELAGO)
         self.regiones = {r: _trazo(g) for r, g in regiones.items()}
         self.rotulos = {r: g.representative_point().coords[0] for r, g in regiones.items()}
         pais = regiones.union_all().buffer(0.01).buffer(-0.01)
@@ -80,6 +87,25 @@ class Base:
         self.deptos = [_trazo(g) for g in deptos if "Polygon" in g.geom_type]
 
 
+def _recuadros(ax, base, campo, extent, cmap, norma):
+    """Las islas, unas 11 veces más grandes que el resto del mapa."""
+    for nombre, lon, lat, x in ISLAS:
+        r = ax.inset_axes((x, BASE_RECUADRO, LADO_RECUADRO, LADO_RECUADRO), transform=ax.transData, zorder=6)
+        r.set_facecolor("white")
+        r.add_patch(PathPatch(base.islas, fc="#c9cdd3", ec="none"))
+        im = r.imshow(np.ma.masked_invalid(campo), cmap=cmap, norm=norma, interpolation="nearest",
+                      extent=extent, zorder=2)
+        im.set_clip_path(base.islas, r.transData)
+        r.add_patch(PathPatch(base.islas, fc="none", ec="#1f2530", lw=0.6, zorder=4))
+        m = LADO_ISLA / 2
+        r.set(xlim=(lon - m, lon + m), ylim=(lat - m, lat + m), xticks=[], yticks=[], aspect="equal")
+        r.spines[:].set(color="#8a919c", linewidth=0.7)
+        dentro = (abs(np.linspace(extent[0], extent[1], campo.shape[1], endpoint=False) - lon) < m)
+        filas = (abs(np.linspace(extent[3], extent[2], campo.shape[0], endpoint=False) - lat) < m)
+        sin_dato = not np.isfinite(campo[np.ix_(filas, dentro)]).any()
+        r.set_xlabel(nombre + ("\n(sin dato)" if sin_dato else ""), fontsize=7.5, color="#333c4e", labelpad=2)
+
+
 def dibujar(ax, base, campo, xyt, variable, tipo, rotulos=False):
     """Pinta el campo recortado a Colombia. `xyt` = (dx, x0, dy, y0) de la malla."""
     colores, limites, *_ = ESTILO[tipo][variable]
@@ -90,8 +116,9 @@ def dibujar(ax, base, campo, xyt, variable, tipo, rotulos=False):
     ax.add_patch(PathPatch(base.pais, fc="#c9cdd3", ec="none"))  # se ve donde no hay dato
     dx, x0, dy, y0 = xyt
     alto, ancho = campo.shape
+    extent = (x0, x0 + ancho * dx, y0 + alto * dy, y0)
     im = ax.imshow(np.ma.masked_invalid(campo), cmap=cmap, norm=norma, interpolation="nearest",
-                   extent=(x0, x0 + ancho * dx, y0 + alto * dy, y0), zorder=2)
+                   extent=extent, zorder=2)
     recorte = PathPatch(base.pais, transform=ax.transData, fc="none", ec="none")
     ax.add_patch(recorte)
     im.set_clip_path(recorte)
@@ -107,6 +134,7 @@ def dibujar(ax, base, campo, xyt, variable, tipo, rotulos=False):
                     bbox={"fc": "white", "ec": "none", "alpha": 0.7, "pad": 1.5})
     ax.set(xlim=(VENTANA[0], VENTANA[2]), ylim=(VENTANA[1], VENTANA[3]), xticks=[], yticks=[], aspect="equal")
     ax.spines[:].set(color="#b9bfc8", linewidth=0.8)
+    _recuadros(ax, base, campo, extent, cmap, norma)
     return im
 
 

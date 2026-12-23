@@ -1,6 +1,7 @@
 """Arma los archivos del sitio (CSV, textos, mapas e índice) a partir de la caché."""
 
 import json
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -9,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 from . import calculo, campos, mapas, narrativa
-from .calculo import AMBITOS, VARIABLES
+from .calculo import VARIABLES
 
 RAIZ = Path(__file__).resolve().parent.parent
 FUENTE = {"t": "ERA5-Land • Referencia: 1991–2020 • Crédito: C3S/ECMWF",
@@ -54,7 +55,7 @@ def resumenes(ranking, clim, anom, pesos):
     for variable, meta in VARIABLES.items():
         a, u = anom[variable], meta["umbral"]
         filas = ranking[ranking["Variable"] == meta["etiqueta"]].set_index("Región")
-        for region in AMBITOS:
+        for region in filas.index:  # solo ámbitos con dato
             w, f = pesos[variable][region], filas.loc[region]
             areas = [campos.area(a > 0, a, w), campos.area(a > u, a, w), campos.area(a < -u, a, w)]
             if meta["grupo"] == "p":
@@ -149,7 +150,7 @@ def escribir_indice(raiz):
     return meses
 
 
-def generar(raiz, cache, desde, hasta, procesos=4):
+def generar(raiz, cache, desde, hasta, procesos=None):
     regiones = raiz / "geo/regiones.geojson"
     todos = campos.cargar(cache)
     limites = campos.leer_regiones(regiones)
@@ -170,7 +171,7 @@ def generar(raiz, cache, desde, hasta, procesos=4):
             extra = ["anomaly_pct"] if g == "p" else []
             escribir_csv(sub[columnas + extra + ["rolling_12"]], datos / f"{g}_allmonths_{year}.csv")
 
-    with ProcessPoolExecutor(min(procesos, len(periodos)), initializer=_preparar, initargs=(regiones, cache)) as grupo:
+    with ProcessPoolExecutor(min(procesos or max(1, os.cpu_count() // 2), 8, len(periodos)), initializer=_preparar, initargs=(regiones, cache)) as grupo:
         pendientes = []
         for year, month in periodos:
             pares = {v: anomalia(c, v, year, month) for v, c in todos.items()}

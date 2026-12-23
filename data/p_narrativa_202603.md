@@ -14,3 +14,7 @@
 
 - Todas las regiones tuvieron déficits: las anomalías más marcadas fueron las de **Pacífica** (−45.5%) y **Caribe** (−40.6%), y la más débil, la de **Amazonía** (−5.9%).
 - El 2% del territorio superó +30% de anomalía y el 32% estuvo por debajo de −30%.
+
+### Archipiélago
+
+- En San Andrés, Providencia y Santa Catalina, marzo de 2026 fue **el 4.º más lluvioso de 43** (1984–2026), con **37 mm**, **63.3% por encima** del promedio 1991–2020 para marzo.
